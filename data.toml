@@ -9,6 +9,8 @@
 # fixtures/data is the CI fixture, the only project data git tracks (rule 10.4): what `npm run ci`
 # reads, without the corpora, the three large slices' images, the papers and the earlier recordings.
 # `devdata pull --ci` links it in place of data/ on the runner.
+project = "scene-graph-studio"
+
 [entries.data]
 kind    = "dataset"
 path    = "data"
