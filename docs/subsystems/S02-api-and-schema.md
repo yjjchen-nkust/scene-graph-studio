@@ -18,6 +18,7 @@ S2 is the backend's HTTP surface and its data model: the FastAPI application, th
 | `system/backend/tests/test_health.py` | Tests of the health endpoint |
 | `system/backend/tests/test_schema.py` | Tests of the schema models |
 | `system/backend/tests/test_cors.py` | Tests of the CORS configuration |
+| `system/backend/tests/test_static_mount.py` | Tests of the static frontend mount that `SGS_STATIC_DIR` turns on |
 
 ## 3. Interfaces
 

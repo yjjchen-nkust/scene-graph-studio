@@ -34,6 +34,7 @@ A path belongs to the subsystem of the longest prefix that matches it. Exempt fr
 | `system/backend/tests/test_health.py` | S2 |
 | `system/backend/tests/test_schema.py` | S2 |
 | `system/backend/tests/test_cors.py` | S2 |
+| `system/backend/tests/test_static_mount.py` | S2 |
 | `system/backend/app/datasets/` | S3 |
 | `system/backend/scripts/cut_slice.py` | S3 |
 | `system/backend/scripts/bundle_slices.py` | S3 |
@@ -139,6 +140,8 @@ A path belongs to the subsystem of the longest prefix that matches it. Exempt fr
 | `start.ps1` | S16 |
 | `deploy.ps1` | S16 |
 | `render.yaml` | S16 |
+| `Dockerfile` | S16 |
+| `.dockerignore` | S16 |
 | `.github/` | S16 |
 | `.claude/` | S16 |
 | `system/tools/start.mjs` | S16 |

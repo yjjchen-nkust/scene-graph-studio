@@ -11,6 +11,8 @@ S16 is the repository and the ways the course reaches a reader: the standalone r
 | `start.ps1` | Windows front door that sets up and runs the application |
 | `deploy.ps1` | Merges a branch, pushes to both remotes and watches the CI/CD run |
 | `render.yaml` | Render Blueprint for the backend |
+| `Dockerfile` | One-container build of the frontend and the backend over `fixtures/data` |
+| `.dockerignore` | Paths kept out of the container's build context |
 | `.github/` | GitHub Actions workflow `ci-cd`: the gate, and the frontend's deployment to GitHub Pages |
 | `.claude/` | Launch configuration |
 | `system/tools/start.mjs` | Starts backend and dev server together |
@@ -107,3 +109,4 @@ S16 is the repository and the ways the course reaches a reader: the standalone r
 6. No test exercises `deploy.ps1`. VERIFICATION §39 records one run, which exercised neither `-Gate`, `-NoWatch` nor any of its refusals. [D129] [VERIFICATION §39]
 7. A dry run of a branch shows less than the push carries: it lists the branch's commits beyond `main` and returns before the check against the remotes, so on 2026-10-09 it listed one commit while the push carried 44. Whether the dry run should list `github/main..<branch>` is not recorded. [D129] [VERIFICATION §39] [`deploy.ps1`]
 8. The run of 2026-10-09 carried two annotations: `actions/checkout@v4`, `actions/setup-node@v4`, `actions/setup-python@v5` and `actions/upload-artifact@v4` target Node.js 20, which GitHub forces onto Node.js 24, and the `ubuntu-latest` label migrates to Ubuntu 26 beginning October 19, 2026. The workflow names the first three, and `actions/upload-artifact@v4` arrives through `actions/upload-pages-artifact@v3`; its three jobs run on `ubuntu-latest`, and no record measures the gate on Ubuntu 26. [VERIFICATION §39] [`.github/workflows/ci-cd.yml`]
+9. The one-container build of `b4d4a7d`, `8bb955b` and `12ac722`, `Dockerfile` with `.dockerignore`, and the static mount of `system/backend/app/main.py` that `SGS_STATIC_DIR` turns on, came with no deviation, no current rule on this page or S2's, and no record of a build or a run; D133 renamed only the directory its copy of `fixtures/data` takes. [D133] [`Dockerfile`]
