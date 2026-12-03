@@ -1,13 +1,13 @@
 // The harvest: what the frozen knowledge map hands to the module corpus.
 //
-// Paths are relative to system/, where vitest runs. data/ stayed at the track root in the
+// Paths are relative to system/, where vitest runs. data_link/ stayed at the track root in the
 // 2026-09-16 reorganisation, so it is one level up.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const kp = JSON.parse(readFileSync('../data/content/kp.json', 'utf-8'));
-const math = JSON.parse(readFileSync('../data/content/math.json', 'utf-8'));
-const deriv = JSON.parse(readFileSync('../data/content/deriv.json', 'utf-8'));
+const kp = JSON.parse(readFileSync('../data_link/content/kp.json', 'utf-8'));
+const math = JSON.parse(readFileSync('../data_link/content/math.json', 'utf-8'));
+const deriv = JSON.parse(readFileSync('../data_link/content/deriv.json', 'utf-8'));
 
 describe('harvest', () => {
   it('carries all 93 knowledge points across 12 clusters', () => {

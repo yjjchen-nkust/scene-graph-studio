@@ -1,9 +1,9 @@
 """Cut the mini-ISG frames from IndustReal.
 
-Reads `data/_raw/industreal/all_rgb_videos.zip` and writes `data/slices/mini-isg/images/` plus
-`data/slices/mini-isg/MANIFEST.json`.
+Reads `data_link/_raw/industreal/all_rgb_videos.zip` and writes `data_link/slices/mini-isg/images/` plus
+`data_link/slices/mini-isg/MANIFEST.json`.
 
-**The licence gate comes first.** `data/mini-isg/LICENCE.md` is the finding and this script is its
+**The licence gate comes first.** `data_link/mini-isg/LICENCE.md` is the finding and this script is its
 consequence: IndustReal is Apache-2.0 and the licence reaches the frames, verified on the 4TU data
 record rather than only on the code repository. MECCANO states no licence anywhere, so nothing is
 cut from it and the manifest records why in a way that survives someone finding this file alone.
@@ -78,7 +78,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if not ARCHIVE.is_file():
-        raise SystemExit(f"{ARCHIVE} is not here. Download it first; see data/mini-isg/LICENCE.md.")
+        raise SystemExit(f"{ARCHIVE} is not here. Download it first; see data_link/mini-isg/LICENCE.md.")
 
     videos_needed = max(1, args.frames // len(FRACTIONS))
     IMAGES.mkdir(parents=True, exist_ok=True)
@@ -128,7 +128,7 @@ def main() -> None:
             {
                 "dataset": "mini-isg",
                 # Both gates are YES *because* every frame here is IndustReal. MECCANO states no
-                # licence (data/mini-isg/LICENCE.md), so nothing is cut from it; adding one frame
+                # licence (data_link/mini-isg/LICENCE.md), so nothing is cut from it; adding one frame
                 # from it would close this gate again.
                 "distribution": "bundle",
                 "sources_cut": ["IndustReal"],

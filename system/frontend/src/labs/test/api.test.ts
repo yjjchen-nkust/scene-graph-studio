@@ -28,8 +28,8 @@ describe('getJson', () => {
       reply(422, {
         error: {
           code: 'slice_images_missing',
-          message_en: 'Unpack the slice bundle into data/slices/.',
-          message_zh: '請將課程發放的 slice bundle 解壓縮至 data/slices/。',
+          message_en: 'Unpack the slice bundle into data_link/slices/.',
+          message_zh: '請將課程發放的 slice bundle 解壓縮至 data_link/slices/。',
           detail: { dataset: 'vg150-sgb' },
         },
       }),

@@ -13,7 +13,7 @@ S5 is the replica of IndVisSGG's three steps, extraction under the Triplets Extr
 | `system/backend/tests/test_indvissgg.py` | Tests of the IndVisSGG pipeline |
 | `system/backend/tests/test_openai_compat.py` | Tests of the OpenAI-compatible provider |
 | `system/backend/tests/test_vlm_provider.py` | Tests of the provider interface |
-| `data/vlm/transcripts/` | Recorded VLM transcripts (NAS) |
+| `data_link/vlm/transcripts/` | Recorded VLM transcripts (NAS) |
 
 ## 3. Interfaces
 
@@ -24,8 +24,8 @@ S5 is the replica of IndVisSGG's three steps, extraction under the Triplets Extr
 **Consumes:**
 
 - S2 (`indvissgg.py`, `transcript.py` and `frames.py` import `app.schema` or `app.settings`).
-- S3 (`criteria_for` imports `slice_dir` from `app.datasets.loader` and reads the mini-ISG slice's `MANIFEST.json`; `frames.py` reads `data/slices/mini-isg/images`).
-- S13 (`criteria_for` reads `data/demos/m0/MANIFEST.json`; `frames.py` reads `data/demos/m0/frames`).
+- S3 (`criteria_for` imports `slice_dir` from `app.datasets.loader` and reads the mini-ISG slice's `MANIFEST.json`; `frames.py` reads `data_link/slices/mini-isg/images`).
+- S13 (`criteria_for` reads `data_link/demos/m0/MANIFEST.json`; `frames.py` reads `data_link/demos/m0/frames`).
 
 ## 4. Current rules
 
@@ -42,14 +42,14 @@ S5 is the replica of IndVisSGG's three steps, extraction under the Triplets Extr
 11. `revision_text` ends an expert's revision at the first analysis label, so a triplet quoted in an analysis is not a revision row. A label is `ANALYSIS_EN` or `ANALYSIS_ZH` at the start of a line with up to four non-word characters around it, and its paragraph may follow on the same line. [D115] [D118]
 12. Step 3 receives each expert's revision and its English analysis. [D115] [`system/backend/app/vlm/indvissgg.py`]
 13. `n_experts` is 1, 2, 3 or 5, the four counts Table 4 measures. [D39] [contracts §1.9]
-14. The authors' Tables 3 and 4 come back in `published_reference`, a field of their own labelled as not this run, read from `data/content/indvissgg_tables.json`. Table 3 is the five-row factorial over O, P and E with analysis, its omitted row P alone at 2.079; Table 4 carries every cutoff, because N = 5 is not better than N = 3 at every one (25.480 against 24.383 on mR at k = 50, 30.142 against 30.020 on R at k = 100, for N = 3). [D16] [SRS §6] [`system/backend/app/vlm/indvissgg.py`]
-15. `criteria_for(image_ref)` gives a frame listed in `data/demos/m0/MANIFEST.json` `O_DEMO`, `P_ISG` and `EXAMPLES_DEMO`; a frame listed in the mini-ISG slice's manifest `O_ISG`, `P_ISG` and `EXAMPLES_ISG`; and any other frame the Figure 2 vocabulary, `O_DEFAULT`, `P_DEFAULT` and the module's two examples. The manifests decide, not a prefix rule. [D51] [D124] [`system/backend/app/vlm/indvissgg.py`]
+14. The authors' Tables 3 and 4 come back in `published_reference`, a field of their own labelled as not this run, read from `data_link/content/indvissgg_tables.json`. Table 3 is the five-row factorial over O, P and E with analysis, its omitted row P alone at 2.079; Table 4 carries every cutoff, because N = 5 is not better than N = 3 at every one (25.480 against 24.383 on mR at k = 50, 30.142 against 30.020 on R at k = 100, for N = 3). [D16] [SRS §6] [`system/backend/app/vlm/indvissgg.py`]
+15. `criteria_for(image_ref)` gives a frame listed in `data_link/demos/m0/MANIFEST.json` `O_DEMO`, `P_ISG` and `EXAMPLES_DEMO`; a frame listed in the mini-ISG slice's manifest `O_ISG`, `P_ISG` and `EXAMPLES_ISG`; and any other frame the Figure 2 vocabulary, `O_DEFAULT`, `P_DEFAULT` and the module's two examples. The manifests decide, not a prefix rule. [D51] [D124] [`system/backend/app/vlm/indvissgg.py`]
 16. `O_DEMO` is `O_ISG` with `hand` replaced by `left hand` and `right hand`, 13 classes, and `EXAMPLES_DEMO`'s positive example states how to tell the hands apart. [D124]
-17. A live provider sends the frame as a base64 JPEG block before the prompt. `frame_path` looks up only an id matching `[A-Za-z0-9_-]+`, first among the mini-ISG slice's images and then in `data/demos/m0/frames`, and skips a candidate that resolves outside its directory; a frame found in neither raises `ProviderUnavailable`, and no request is made. [D112] [`system/backend/app/vlm/frames.py`]
+17. A live provider sends the frame as a base64 JPEG block before the prompt. `frame_path` looks up only an id matching `[A-Za-z0-9_-]+`, first among the mini-ISG slice's images and then in `data_link/demos/m0/frames`, and skips a candidate that resolves outside its directory; a frame found in neither raises `ProviderUnavailable`, and no request is made. [D112] [`system/backend/app/vlm/frames.py`]
 18. Because no frame exists for `isg-fig2-t1`, `isg-fig2-t2` or `isg-fig2-t3`, a live run on the Figure 2 ids, the endpoint's default, answers 503 `vlm_unavailable` by intent; their replay reads no frame and is unaffected. [D112]
 19. `ClaudeProvider` needs `ANTHROPIC_API_KEY` and the `anthropic` package, which `requirements.txt` deliberately omits. It requests `max_tokens=16000` and `output_config={"effort": "high"}` and sets neither fallbacks nor thinking. A refusal raises `ModelRefused`; a truncation, an answer without text, an HTTP status error and an unreachable API raise `ProviderUnavailable`, which the endpoint answers as 503 `vlm_unavailable`. [D112] [D120] [`system/backend/app/vlm/claude.py`]
 20. `OpenAICompatibleProvider` uses the standard library alone and reads its address and model id from `SGS_VLM_BASE_URL` and `SGS_VLM_MODEL`. It samples with temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5 and max_tokens 2048, thinking disabled, and a seed taken from the first 8 hex digits of each exchange's key; it removes any text up to a first `</think>`, and each failure it meets raises `ProviderUnavailable` naming the URL. [D114] [`system/backend/app/vlm/openai_compat.py`]
-21. The mini-ISG step-1 drafts in `data/vlm/transcripts/mini-isg-step1.json` were written by a model given each frame and the exact step-1 prompt outside the application's provider path, so a graph replayed from them is `reconstructed` and `provider_used` reads `transcript`. [D49]
+21. The mini-ISG step-1 drafts in `data_link/vlm/transcripts/mini-isg-step1.json` were written by a model given each frame and the exact step-1 prompt outside the application's provider path, so a graph replayed from them is `reconstructed` and `provider_used` reads `transcript`. [D49]
 22. `rekey_step2_transcripts.py` rebuilds the authored step-2 exchanges of Figure 2, five in `fig2-pipeline.json` and three in `fig2-corrections.json`, and the four step-3 exchanges, under the current prompt builders and recomputes their keys, leaving every completion as it was. It has `--check`, refuses `m0-demo.json`, and rebuilds from the current prompt only, so reverting the prompt needs the old `step2_prompt` restored before it runs. [D115]
 23. On the hosted backend, `render.yaml` installs `system/backend/requirements.txt`, which lists neither `torch` nor `anthropic`, and sets no `ANTHROPIC_API_KEY`. The transcript player there replays the four transcript files that `fixtures/data/vlm/transcripts/` holds, and a request for `claude` answers 503 `vlm_unavailable`. [D-24] [D127] [`render.yaml`] [`system/backend/app/vlm/claude.py`]
 

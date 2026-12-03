@@ -1,6 +1,6 @@
 """Build backend/tests/fixtures/coco_parquet/, the adapter's CI fixture.
 
-The corpora themselves cannot be committed. `data/LICENCES.md` clears VG150 and IndoorVG for
+The corpora themselves cannot be committed. `data_link/LICENCES.md` clears VG150 and IndoorVG for
 *annotations* and shuts the gate on *images*, and a test fixture carved out of a real shard
 would be exactly the redistribution that gate forbids. So the fixture is synthetic: flat-colour
 JPEGs generated here, with objects and relations invented to exercise the branches that matter.

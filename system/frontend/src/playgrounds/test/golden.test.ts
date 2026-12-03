@@ -1,6 +1,6 @@
 import type { SceneGraph } from 'sgg-metrics';
 import { describe, expect, it } from 'vitest';
-import golden from '../../../../../data/content/playground_golden.json';
+import golden from '../../../../../data_link/content/playground_golden.json';
 import { VG150_CLASSES, VG150_PREDICATES } from '../E10/setup';
 import { E1_DEFECTS, E1_RELATIONSHIP } from '../E1/setup';
 import { VRD_CUT, VRD_PREDICATES, e13Copies } from '../E13/setup';

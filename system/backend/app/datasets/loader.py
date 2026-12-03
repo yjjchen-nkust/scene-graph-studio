@@ -64,7 +64,7 @@ def selection_ok(g: SceneGraph, head: set[str] | None = None, n: int = 10) -> bo
 def distribution_mode(ds: str) -> str:
     """How students obtain this slice's images: 'bundle', 'fetch', or 'none' if not cut yet.
 
-    A licence fact recorded at cut time (data/LICENCES.md), not a runtime preference.
+    A licence fact recorded at cut time (data_link/LICENCES.md), not a runtime preference.
     """
     path = slice_dir(ds) / "MANIFEST.json"
     if not path.is_file():

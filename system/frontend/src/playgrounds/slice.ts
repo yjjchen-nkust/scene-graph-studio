@@ -1,12 +1,12 @@
 import type { SceneGraph } from 'sgg-metrics';
-import raw from '../../../../data/slices/placeholder/annotations.json';
-import vgRaw from '../../../../data/slices/vg150-sgb/annotations.json';
+import raw from '../../../../data_link/slices/placeholder/annotations.json';
+import vgRaw from '../../../../data_link/slices/vg150-sgb/annotations.json';
 
 /**
  * The one place a playground's data comes from.
  *
  * Imported at build time, as `pages/papers.ts` and `labs/L5/tables.ts` already import from
- * `data/content/`. Nothing is fetched, so a playground computes with no backend running, no
+ * `data_link/content/`. Nothing is fetched, so a playground computes with no backend running, no
  * network and no corpus unpacked — which is a stronger guarantee than the labs have, and
  * deliberately so: a playground sits inside the lecture, and a hall with nothing running is the
  * case NFR-1 exists for.
@@ -43,12 +43,12 @@ export const SLICE_CLASS_COUNT = new Set(
 const vgParsed = vgRaw as unknown as { dataset: string; graphs: SceneGraph[] };
 
 /**
- * The `vg150-sgb` slice in `data/`: 80 frames, read here for their annotations only.
+ * The `vg150-sgb` slice in `data_link/`: 80 frames, read here for their annotations only.
  *
  * F6 and F7 count over a real vocabulary, and the placeholder's 16 predicates are this project's
  * own and carry no synonyms. The slice's 80 photographs sit beside the annotations
  * (`images/`, `MANIFEST.json`'s `"distribution": "fetch"`) but are not licensed for distribution
- * (`data/LICENCES.md`, `bundle_distribute` NO), so no playground draws one, and F6, F7 and T1
+ * (`data_link/LICENCES.md`, `bundle_distribute` NO), so no playground draws one, and F6, F7 and T1
  * still compute with no backend, network or corpus. 583 KB raw, 34 KB gzipped.
  */
 export const VG_FRAMES: SceneGraph[] = vgParsed.graphs;

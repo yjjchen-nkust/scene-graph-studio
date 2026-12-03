@@ -7,10 +7,10 @@ import { driftFrom, fixtureFiles, FIXTURE } from '../fixture.mjs';
  * The CI fixture, `fixtures/data`, is a copy of files on the NAS (D125, rule 10.4 of the devdata
  * spec). A copy that falls behind passes CI on data nobody reads any more, so outside CI each of
  * its files must equal the NAS's, byte for byte; `npm run fixture:refresh` copies them over.
- * On the runner data/ is the fixture itself, so there is nothing to compare.
+ * On the runner data_link/ is the fixture itself, so there is nothing to compare.
  */
 
-const DATA = resolve(import.meta.dirname, '../../../data');
+const DATA = resolve(import.meta.dirname, '../../../data_link');
 const onTheFixture = (() => {
   try {
     return realpathSync(DATA) === realpathSync(FIXTURE);

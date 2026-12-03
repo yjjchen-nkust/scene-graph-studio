@@ -1,6 +1,6 @@
 """The offline default: replay a recorded or authored exchange, or say precisely what is missing.
 
-Every file under `data/vlm/transcripts/` carries a `provenance` block saying whether a model
+Every file under `data_link/vlm/transcripts/` carries a `provenance` block saying whether a model
 produced the text. That is the D-07 rule applied to prose: an exchange written from the paper is a
 legitimate teaching artefact and an illegitimate claim about a model, and only the block
 distinguishes them.
@@ -47,7 +47,7 @@ class TranscriptPlayer:
             raise TranscriptMiss(
                 f"no recorded exchange for key {key}. To record it, run this call against a live "
                 f"provider and append the prompt, image_ref, context, key and completion to a "
-                f"file under data/vlm/transcripts/, with a provenance block naming the model and "
+                f"file under data_link/vlm/transcripts/, with a provenance block naming the model and "
                 f"the date. image_ref={image_ref!r}, prompt starts {prompt[:60]!r}"
             )
         return hit["completion"]

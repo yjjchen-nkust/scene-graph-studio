@@ -12,7 +12,7 @@
     Branch to merge into main. Defaults to the current branch; on main it merges nothing.
 
 .PARAMETER Gate
-    Run `npm run ci` locally before pushing (needs the py12 environment and data/).
+    Run `npm run ci` locally before pushing (needs the py12 environment and data_link/).
 
 .PARAMETER NoWatch
     Push and return without waiting for the GitHub Actions run.

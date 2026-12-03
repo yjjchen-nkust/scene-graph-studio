@@ -64,7 +64,7 @@ steps:
   - id: s8
     kind: prose
     seconds_budget: 180
-    presenter_notes_en: "Three minutes, and the point is the status of the claim rather than the algorithm. Greedy matching does not guarantee a maximum matching; published numbers are computed greedily, so this project computes them greedily and says so. Mention that data/golden/vectors.json holds a case built to separate the greedy answer from the maximum one — the assumption is tested adversarially rather than asserted."
+    presenter_notes_en: "Three minutes, and the point is the status of the claim rather than the algorithm. Greedy matching does not guarantee a maximum matching; published numbers are computed greedily, so this project computes them greedily and says so. Mention that data_link/golden/vectors.json holds a case built to separate the greedy answer from the maximum one — the assumption is tested adversarially rather than asserted."
   - id: s9
     kind: prose
     seconds_budget: 180
@@ -254,7 +254,7 @@ is greedy. Greedy does not in general attain the maximum matching.
 
 It is nonetheless what the published numbers were computed with, so this project computes it the
 same way — and says so. The assumption is discharged on adversarial fixtures rather than asserted:
-`data/golden/vectors.json` carries cases built to separate greedy from maximum, and the engine is
+`data_link/golden/vectors.json` carries cases built to separate greedy from maximum, and the engine is
 held to the greedy answer because that is the answer the literature reports.
 
 Notice which kind of claim this is. "Greedy equals maximum here" is empirical and checkable.

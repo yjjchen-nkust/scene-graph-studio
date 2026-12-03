@@ -4,7 +4,7 @@ import { extname, posix } from 'node:path';
 import type { Plugin } from 'vite';
 
 /**
- * The files the pages import from data/, by extension. Anything else is octet-stream: the
+ * The files the pages import from data_link/, by extension. Anything else is octet-stream: the
  * plugin serves what the pages embed, and a page embeds no other kind.
  */
 const TYPES: Record<string, string> = {
@@ -70,9 +70,9 @@ export function byteRange(
  *
  * Vite 8.3.0's own `/@fs/` handler drops the drive letter and reads from the root of the server's
  * drive, so on Windows a file on D: is looked for on C:, is not found, and the request falls
- * through to the application's `index.html` with status 200. data/ is a link to the NAS (D110),
+ * through to the application's `index.html` with status 200. data_link/ is a link to the NAS (D110),
  * whose real path on the author's machine is a folder on D: beside a checkout on
- * C:, so D-T's and D-V's clip reported a demuxer error and every photograph imported from data/
+ * C:, so D-T's and D-V's clip reported a demuxer error and every photograph imported from data_link/
  * was a broken image under `npm start`, while the build, which bundles them, showed them all.
  *
  * The middleware is registered ahead of Vite's own and answers only what Vite cannot: a file on

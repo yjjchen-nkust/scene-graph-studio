@@ -8,7 +8,7 @@
  * its failure sentence cannot be timed. `playwright test` starts no backend on purpose —
  * `lecture.spec.ts` and `projector.spec.ts` are assertions about offline completeness, and a
  * backend running underneath them would weaken what they prove. So the backend is started here,
- * against the repository's own `data/`, and this file is excluded from the default run.
+ * against the repository's own `data_link/`, and this file is excluded from the default run.
  *
  * Usage:
  *   node tools/perf_check.mjs [--python <interpreter>] [--port <n>]
@@ -58,7 +58,7 @@ const busy = await refusePorts([
 if (busy) die(busy);
 
 console.log('perf check — NFR-8');
-console.log(`  backend  : ${PYTHON} -m uvicorn on 127.0.0.1:${PORT}, against the repository data/`);
+console.log(`  backend  : ${PYTHON} -m uvicorn on 127.0.0.1:${PORT}, against the repository data_link/`);
 
 const backend = spawn(
   PYTHON,

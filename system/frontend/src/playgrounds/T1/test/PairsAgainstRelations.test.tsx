@@ -109,7 +109,7 @@ describe('T1', () => {
   it('says why the slice shows no photograph: its photographs are not licensed for distribution', () => {
     renderAt('/m/m05');
     expect(screen.getByTestId('t1-source')).toHaveTextContent(
-      'The 80 VG150 frames of data/slices/vg150-sgb, annotations only on this page; their photographs are not licensed for distribution (data/LICENCES.md).',
+      'The 80 VG150 frames of data_link/slices/vg150-sgb, annotations only on this page; their photographs are not licensed for distribution (data_link/LICENCES.md).',
     );
     expect(screen.getByTestId('playground-frame').querySelector('img')).toBeNull();
   });
@@ -121,7 +121,7 @@ describe('T1', () => {
     expect(screen.getByTestId('readout-T1.decisions')).toHaveTextContent('VG150 之 50 個 predicate');
     expect(screen.getByTestId('readout-T1.related')).toHaveTextContent('占有序配對之 5 / 240');
     expect(screen.getByTestId('t1-source')).toHaveTextContent(
-      'data/slices/vg150-sgb 之 80 張 VG150 影像，本頁僅用其標註；其照片未獲授權散布（data/LICENCES.md）。',
+      'data_link/slices/vg150-sgb 之 80 張 VG150 影像，本頁僅用其標註；其照片未獲授權散布（data_link/LICENCES.md）。',
     );
   });
 

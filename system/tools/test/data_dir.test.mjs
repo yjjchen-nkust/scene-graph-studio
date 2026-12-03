@@ -6,9 +6,9 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { requireDataDir } from '../data_dir.mjs';
 
 /**
- * Rule 10.4 of the devdata spec (D125): the harvest writes through data/ and never creates it.
+ * Rule 10.4 of the devdata spec (D125): the harvest writes through data_link/ and never creates it.
  *
- * `mkdirSync(..., { recursive: true })` made `../data` a real directory wherever the link to the
+ * `mkdirSync(..., { recursive: true })` made `../data_link` a real directory wherever the link to the
  * NAS was missing, which devdata reports as `occupied`, and the harvest's output then lay in no
  * place any other checkout reads.
  */
@@ -24,8 +24,8 @@ function scratch() {
 }
 
 describe('requireDataDir', () => {
-  it('stops, names devdata pull, and creates nothing when data/ is absent', () => {
-    const absent = join(scratch(), 'data');
+  it('stops, names devdata pull, and creates nothing when data_link/ is absent', () => {
+    const absent = join(scratch(), 'data_link');
     expect(() => requireDataDir(absent)).toThrow(/devdata pull/);
     expect(existsSync(absent)).toBe(false);
   });
@@ -37,8 +37,8 @@ describe('requireDataDir', () => {
 });
 
 describe('the harvest', () => {
-  it('run without data/, exits non-zero, names devdata pull, and creates nothing', () => {
-    const absent = join(scratch(), 'data');
+  it('run without data_link/, exits non-zero, names devdata pull, and creates nothing', () => {
+    const absent = join(scratch(), 'data_link');
     let failure;
     try {
       execFileSync(process.execPath, ['tools/harvest.mjs'], {

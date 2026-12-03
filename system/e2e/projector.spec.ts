@@ -72,9 +72,9 @@ interface VlmRecording {
   }[];
 }
 
-/** One of M0's two recorded artefacts, read as the build reads it, from `data/demos/m0/`. */
+/** One of M0's two recorded artefacts, read as the build reads it, from `data_link/demos/m0/`. */
 function recording<T>(name: string): T {
-  return JSON.parse(readFileSync(new URL(`../../data/demos/m0/${name}`, import.meta.url), 'utf-8')) as T;
+  return JSON.parse(readFileSync(new URL(`../../data_link/demos/m0/${name}`, import.meta.url), 'utf-8')) as T;
 }
 
 const DT_RECORDED = recording<TraditionalRecording>('traditional.json');

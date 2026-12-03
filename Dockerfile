@@ -9,8 +9,8 @@ COPY system/packages ./system/packages
 COPY system/frontend/package.json ./system/frontend/package.json
 RUN cd system && npm ci
 COPY system ./system
-# The frontend imports from `../data`, the track's data directory; the CI fixture stands in for it.
-COPY fixtures/data ./data
+# The frontend imports from `../data_link`, the track's data directory; the CI fixture stands in for it.
+COPY fixtures/data ./data_link
 ENV SGS_BASE=/sgs-training/ \
     VITE_API_BASE=/sgs-training
 RUN cd system && npm run build:metrics && npm run build:frontend

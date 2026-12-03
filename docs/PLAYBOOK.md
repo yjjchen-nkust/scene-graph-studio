@@ -305,7 +305,7 @@ self-explanatory.
 | `docs/superpowers/plans/*-00-master.md` | Master index + global constraints block |
 | `DEVIATIONS.md` | Plan-departure log |
 | `system/web/knowledge-map/FROZEN.md` | Freeze note + auditable corrections log |
-| `data/LICENCES.md` | Two-gate licence ledger |
+| `data_link/LICENCES.md` | Two-gate licence ledger |
 | `system/backend/scripts/build_golden.py` | Hand-computed fixtures with a `why` per case |
 | `system/tools/parity.mjs` | Cross-implementation agreement check |
 | `system/tools/audit.js`, `system/tools/check.js` | Renderer-specific and inventory-coverage linters |

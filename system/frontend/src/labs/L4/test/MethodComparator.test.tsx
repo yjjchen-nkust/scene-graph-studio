@@ -164,8 +164,8 @@ describe('MethodComparator', () => {
       '此機器無法對本模型執行即時推論。',
       {
         model: 'reltr',
-        reason_en: 'No RelTR checkpoint is present under data/checkpoints/reltr/.',
-        reason_zh: 'data/checkpoints/reltr/ 下沒有 RelTR 檢查點。',
+        reason_en: 'No RelTR checkpoint is present under data_link/checkpoints/reltr/.',
+        reason_zh: 'data_link/checkpoints/reltr/ 下沒有 RelTR 檢查點。',
         torch_present: true,
         checkpoint_present: false,
       },

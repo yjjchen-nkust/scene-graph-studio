@@ -72,7 +72,7 @@ const figureOf = (root: Element) => root.querySelector('[data-fidelity] > span')
 function published(file: string) {
   // A variable, not a literal, inside `new URL`: Vite rewrites `new URL('…', import.meta.url)`
   // into an asset URL, which `readFileSync` cannot open.
-  const path = `../../../../../data/content/${file}`;
+  const path = `../../../../../data_link/content/${file}`;
   const text = readFileSync(new URL(path, import.meta.url), 'utf8');
   return JSON.parse(text, (key: string, value: unknown, context?: { source?: string }) =>
     key === 'value' && typeof value === 'number' ? context?.source : value,

@@ -15,7 +15,7 @@ import { pickPython } from './py.mjs';
 import { portFree, stopTree } from './servers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// data/ and docs/ stayed at the track root when the machinery moved under system/.
+// data_link/ and docs/ stayed at the track root when the machinery moved under system/.
 const TRACK = join(ROOT, '..');
 // Overridable, because a port collision with something unrelated is one of the commonest
 // ways a first run fails and the student has no way to move our ports otherwise.
@@ -65,15 +65,15 @@ if (!existsSync(join(ROOT, 'node_modules'))) {
   die('node_modules is missing', 'npm install');
 }
 
-// data/ is a link to the NAS (D110), and nothing here can make one portably; start.ps1 can.
-if (!existsSync(join(TRACK, 'data/LICENCES.md'))) {
+// data_link/ is a link to the NAS (D110), and nothing here can make one portably; start.ps1 can.
+if (!existsSync(join(TRACK, 'data_link/LICENCES.md'))) {
   die(
-    'data/ is absent or its link does not reach the NAS (D110)',
-    'run devdata pull at the track root, or .\\start.ps1 once, which links data/ to the NAS (D125)',
+    'data_link/ is absent or its link does not reach the NAS (D110)',
+    'run devdata pull at the track root, or .\\start.ps1 once, which links data_link/ to the NAS (D125)',
   );
 }
 
-if (!existsSync(join(TRACK, 'data/slices/placeholder/annotations.json'))) {
+if (!existsSync(join(TRACK, 'data_link/slices/placeholder/annotations.json'))) {
   console.log(c.amber('placeholder slice missing; generating it'));
   const made = spawnSync(PYTHON, ['backend/scripts/make_placeholders.py'], {
     cwd: ROOT,
@@ -203,7 +203,7 @@ if (health) {
     console.log(
       c.dim(
         '    Only the placeholder slice is present. That is enough for every lab.\n' +
-          '    For the real slices, unpack the course bundle into data/slices/ and run\n' +
+          '    For the real slices, unpack the course bundle into data_link/slices/ and run\n' +
           '    python backend/scripts/verify_bundle.py',
       ),
     );

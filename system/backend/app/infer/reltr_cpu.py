@@ -35,7 +35,7 @@ ENV_PATH = "SGS_RELTR_PATH"
 NO_TORCH = "`torch` is not installed, so the live path cannot run."
 NO_CHECKPOINT = (
     "No checkpoint on this machine. Download RelTR's own `checkpoint0149.pth` and put it in "
-    "`data/checkpoints/reltr/`; it is not redistributed with this project."
+    "`data_link/checkpoints/reltr/`; it is not redistributed with this project."
 )
 NO_PACKAGE = registry.NO_PACKAGE_EN.format(env=ENV_PATH)
 

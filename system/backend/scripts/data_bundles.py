@@ -1,23 +1,23 @@
-"""Share data/ through one Google Drive folder: pack it, and fetch it.
+"""Share data_link/ through one Google Drive folder: pack it, and fetch it.
 
     python backend/scripts/data_bundles.py pack  --out <dir>
     python backend/scripts/data_bundles.py fetch [--bundle core|industreal|all]
 
 The full corpus is too large for git (D109). gdown's folder download stops at 50 files, so the data
 travels as a few bundles whose Drive file ids and SHA-256 values are recorded in `data.drive.json`
-at the track root. A bundle is an `archive` (a zip extracted into data/) or a `file` (placed at its
-`path` under data/ as it is).
+at the track root. A bundle is an `archive` (a zip extracted into data_link/) or a `file` (placed at its
+`path` under data_link/ as it is).
 
-`pack` runs where data/ is complete. It writes the core zip, records every checksum in the manifest,
+`pack` runs where data_link/ is complete. It writes the core zip, records every checksum in the manifest,
 and leaves the upload to the maintainer, who pastes each Drive file id into `file_id`.
 
-What may leave the machine follows data/LICENCES.md. A dataset whose `bundle_distribute` is not YES
+What may leave the machine follows data_link/LICENCES.md. A dataset whose `bundle_distribute` is not YES
 keeps its annotations in the bundle and loses its images, and the journal papers are left out
 because their publisher holds the rights.
 
 `fetch` needs `pip install -r backend/requirements-data.txt`. It checks each download against the
-manifest before anything is placed in data/, and refuses to write through a link, because on the
-author's machines data/ is a link to a NAS.
+manifest before anything is placed in data_link/, and refuses to write through a link, because on the
+author's machines data_link/ is a link to a NAS.
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def write_manifest(manifest: dict, path: Path = MANIFEST) -> None:
 
 
 def is_shareable(relative: Path) -> bool:
-    """Whether `relative` (a path under data/) may go into the core bundle."""
+    """Whether `relative` (a path under data_link/) may go into the core bundle."""
     parts = relative.parts
     if parts[0] in EXCLUDED_TOP or relative.suffix.lower() in EXCLUDED_SUFFIXES:
         return False
@@ -132,7 +132,7 @@ def extract_safely(archive: Path, destination: Path) -> None:
     with zipfile.ZipFile(archive) as bundle:
         for member in bundle.namelist():
             if not (root / member).resolve().is_relative_to(root):
-                raise BundleError(f"{archive.name} holds a path outside data/: {member}")
+                raise BundleError(f"{archive.name} holds a path outside data_link/: {member}")
         bundle.extractall(destination)
 
 
@@ -174,9 +174,9 @@ def fetch(
 def main(argv: list[str] | None = None, download: Downloader = gdown_download) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    packer = commands.add_parser("pack", help="zip data/ and record checksums")
+    packer = commands.add_parser("pack", help="zip data_link/ and record checksums")
     packer.add_argument("--out", type=Path, required=True, help="where the zip is written")
-    fetcher = commands.add_parser("fetch", help="download bundles from Drive into data/")
+    fetcher = commands.add_parser("fetch", help="download bundles from Drive into data_link/")
     fetcher.add_argument("--bundle", default="core", help="core, industreal or all")
     args = parser.parse_args(argv)
     try:

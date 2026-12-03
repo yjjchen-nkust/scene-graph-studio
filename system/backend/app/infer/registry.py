@@ -46,9 +46,9 @@ NO_TORCH_EN = "`torch` is not installed, so the live path cannot run."
 NO_TORCH_ZH = "未安裝 `torch`，因此無法執行即時推論。"
 NO_CHECKPOINT_EN = (
     "`torch` is present but no checkpoint is on this machine. Put the weights under "
-    "`data/checkpoints/{model}/`."
+    "`data_link/checkpoints/{model}/`."
 )
-NO_CHECKPOINT_ZH = "`torch` 已安裝，但本機未放置權重檔。請將權重置於 `data/checkpoints/{model}/`。"
+NO_CHECKPOINT_ZH = "`torch` 已安裝，但本機未放置權重檔。請將權重置於 `data_link/checkpoints/{model}/`。"
 NO_PACKAGE_EN = (
     "{env} is not set. RelTR declares no licence -- the GitHub API reports `license: null` "
     "for yrcong/RelTR -- so its source is not vendored here. Clone it yourself and point "
@@ -102,7 +102,7 @@ def torch_present() -> bool:
 
 
 def checkpoint_present(model: str) -> bool:
-    """True when any weights file sits under `data/checkpoints/<model>/`.
+    """True when any weights file sits under `data_link/checkpoints/<model>/`.
 
     Deliberately not a filename. Task 5 pins the exact release RelTR's loader expects; until it
     does, asserting a name here would be a guess reported as a capability.

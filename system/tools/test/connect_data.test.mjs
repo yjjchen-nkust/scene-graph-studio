@@ -5,8 +5,8 @@ import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 /**
- * `Get-DataTarget` names where data/ links to without any tracked file spelling it (D125): data.toml
- * names the place by root, `raw:WekaExt/scene-graph-studio`, and devdata's roots file, outside every
+ * `Get-DataTarget` names where data_link/ links to without any tracked file spelling it (D125): data.toml
+ * names the place by root, `raw:scene-graph-studio`, and devdata's roots file, outside every
  * repository, maps the root to a folder on this machine. Until D125 the script held the folder as a
  * literal, the one thing `devdata lint` exists to find.
  *
@@ -24,7 +24,7 @@ function machine() {
   roots.push(root);
   const track = join(root, 'track');
   mkdirSync(track);
-  writeFileSync(join(track, 'data.toml'), '[entries.data]\nkind = "dataset"\npath = "data"\nsource = "raw:WekaExt/scene-graph-studio"\n');
+  writeFileSync(join(track, 'data.toml'), '[entries.data_link]\nkind = "dataset"\npath = "data_link"\nsource = "raw:scene-graph-studio"\n');
   const rootsFile = join(root, 'roots.toml');
   writeFileSync(rootsFile, "# a machine's roots\n[roots]\nmotor = 'X:\\Motor'\nraw   = 'X:\\Nas'\n");
   return { track, rootsFile };
@@ -39,7 +39,7 @@ const target = (track, env) =>
 describe.skipIf(!hasPwsh)('Get-DataTarget', () => {
   it("joins the roots file's root and data.toml's path, as devdata pull does", () => {
     const { track, rootsFile } = machine();
-    expect(target(track, { DEVDATA_ROOTS_FILE: rootsFile })).toBe('X:\\Nas\\WekaExt\\scene-graph-studio');
+    expect(target(track, { DEVDATA_ROOTS_FILE: rootsFile })).toBe('X:\\Nas\\scene-graph-studio');
   });
 
   it('gives way to SGS_DATA_DIR', () => {

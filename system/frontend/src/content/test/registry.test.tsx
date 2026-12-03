@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
-import deriv from '../../../../../data/content/deriv.json';
-import kp from '../../../../../data/content/kp.json';
-import math from '../../../../../data/content/math.json';
+import deriv from '../../../../../data_link/content/deriv.json';
+import kp from '../../../../../data_link/content/kp.json';
+import math from '../../../../../data_link/content/math.json';
 import { render, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -320,7 +320,7 @@ describe('the playground step kind', () => {
         'd^{\\top}S &= d^{\\top}',
         'i \\text{ included}',
         'w\\,\\overline{b}\\,\\mathbf{1}',
-        'data/predictions/',
+        'data_link/predictions/',
       ]) {
         expect(m05, `${file}: ${present}`).toContain(present);
       }
@@ -519,7 +519,7 @@ describe('the playground step kind', () => {
       expect(source(file), file).not.toMatch(/class pair, which is coarser|coarser class pair/);
     }
     expect(source('../../../../backend/scripts/build_golden.py')).not.toContain('collapse all nine predictions to one');
-    const readme = source('../../../../../data/mini-isg/README.md');
+    const readme = source('../../../../../data_link/mini-isg/README.md');
     expect(readme.split('D99').length - 1).toBeGreaterThanOrEqual(2);
     const deviations = source('../../../../../DEVIATIONS.md');
     expect(deviations).not.toMatch(/Nine (of them )?are two hands on one assembly/);
@@ -679,7 +679,7 @@ describe('the playground step kind', () => {
     atLeast(claude, /(\d+) deviations, D1 to D\d+/, 103, 'CLAUDE.md deviations');
     atLeast(claude, /§1 to §(\d+)/, 26, 'CLAUDE.md verification');
     expect(index).toContain('the open checks (§26)');
-    expect(source('../../../../../data/golden/README.md')).toContain('compare that set exactly');
+    expect(source('../../../../../data_link/golden/README.md')).toContain('compare that set exactly');
     // What was closed, what was measured on main, and what is still queued.
     for (const item of ['masks_ignored', 'gv-011', 'i18n_parity.test.mjs', '9b678af', 'Waiting to run']) {
       expect(d103, item).toContain(item);
@@ -696,7 +696,7 @@ describe('the playground step kind', () => {
     const index = source('../../../../../docs/INDEX.md');
     const history = source('../../../../../docs/HISTORY.md');
     const readme = source('../../../../../README.md');
-    const golden = source('../../../../../data/golden/README.md');
+    const golden = source('../../../../../data_link/golden/README.md');
     const d104 = record(deviations, 'D104').replace(/\s+/g, ' ');
     expect(deviations).toContain('## D104 — ');
     expect(source('../../../../../docs/VERIFICATION.md')).toContain('## 27. ');
@@ -747,7 +747,7 @@ describe('the playground step kind', () => {
     expect(contracts).toContain('Omitted or `[]` (D105) → every zR MetricValue has value null.');
     expect(contracts).toContain('a prediction without a score shares no score');
     expect(source('../../../../../docs/HISTORY.md').replace(/\s+/g, ' ')).toContain('[Settled by D105.]');
-    const golden = source('../../../../../data/golden/README.md');
+    const golden = source('../../../../../data_link/golden/README.md');
     expect(golden).toContain('| `gv-021` |');
     expect(golden).not.toContain('One condition has no case');
     for (const item of ['gv-021', 'zR = R', 'Treat as none', 'ba87229']) expect(d105, item).toContain(item);
@@ -820,7 +820,7 @@ describe('the playground step kind', () => {
     // to S15 since D130, which names the source.
     const data = source('../../../../../docs/subsystems/S15-data-infrastructure.md');
     for (const [name, text] of [['S15', data], ['README', readme]]) {
-      expect(text, name).toContain('raw:WekaExt/scene-graph-studio');
+      expect(text, name).toContain('raw:scene-graph-studio');
     }
     // README's commands are commands: a `\f` meant as `.\fetch` had been written as a form feed.
     expect(readme).not.toContain('\f');
@@ -830,7 +830,7 @@ describe('the playground step kind', () => {
     }
   });
 
-  it('the records carry D109, and git carries nothing under data/', () => {
+  it('the records carry D109, and git carries nothing under data_link/', () => {
     const deviations = source('../../../../../DEVIATIONS.md');
     const claude = source('../../../../../CLAUDE.md');
     const index = source('../../../../../docs/INDEX.md');
@@ -845,24 +845,24 @@ describe('the playground step kind', () => {
     }
     atLeast(claude, /(\d+) deviations, D1 to D\d+/, 109, 'CLAUDE.md deviations');
     // The whole directory, anchored, and no negation that would let a file of it back in.
-    expect(ignore).toContain('/data/');
+    expect(ignore).toContain('/data_link/');
     expect(ignore.filter((line) => line.startsWith('!') && line.includes('data'))).toEqual([]);
     // No attribute rule over a directory git no longer tracks, and no line that is not a rule.
     const rules = attributes.filter((line) => line.trim() && !line.startsWith('#'));
-    expect(rules.filter((line) => line.startsWith('data/'))).toEqual([]);
+    expect(rules.filter((line) => line.startsWith('data_link/'))).toEqual([]);
     // A rule sets an attribute to a value, or unsets one (`-text`, the CI fixture's, D125).
     for (const line of rules) expect(line, line).toMatch(/^\S+\s+(?:\S+=\S+|-[\w-]+)$/);
-    // A fresh clone gets its data/ before anything is installed: a pull at D109, a link since D110.
+    // A fresh clone gets its data_link/ before anything is installed: a pull at D109, a link since D110.
     expect(start.indexOf('Connect-DataDirectory -Track')).toBeGreaterThan(-1);
     expect(start.indexOf('Connect-DataDirectory -Track')).toBeLessThan(start.indexOf('npm install'));
     expect(readme).not.toContain('Committed: `annotations.json`');
-    expect(readme).toContain('Nothing under `data/` is committed (D109)');
+    expect(readme).toContain('Nothing under `data_link/` is committed (D109)');
     for (const item of ['85ea580', '257 files', 'NFR-1', 'CI', 'git pull', 'history']) {
       expect(d109, item).toContain(item);
     }
   });
 
-  it('the records carry D110 and D131, and data/ is a link or a directory filled from Drive', () => {
+  it('the records carry D110 and D131, and data_link/ is a link or a directory filled from Drive', () => {
     const deviations = source('../../../../../DEVIATIONS.md');
     const claude = source('../../../../../CLAUDE.md');
     const index = source('../../../../../docs/INDEX.md');
@@ -876,12 +876,12 @@ describe('the playground step kind', () => {
     atLeast(claude, /(\d+) deviations, D1 to D\d+/, 110, 'CLAUDE.md deviations');
     // Through a parameter, as `source` resolves its paths: Vite rewrites a literal `new URL`.
     const at = (path: string) => new URL(path, import.meta.url);
-    // data/ takes one of the three forms S15 states: devdata's link to the NAS, the runner's link
+    // data_link/ takes one of the three forms S15 states: devdata's link to the NAS, the runner's link
     // to fixtures/data, or, since D128, a real directory that `npm run data:fetch` filled from
     // Drive (D131). Node reports a junction as a symbolic link; git ignores /data/ in every form.
     expect(deviations).toContain('## D131 — the gate accepts a `data/` filled from Google Drive');
-    const form = lstatSync(at('../../../../../data'));
-    expect(form.isSymbolicLink() || form.isDirectory(), 'data/ is a link or a directory').toBe(true);
+    const form = lstatSync(at('../../../../../data_link'));
+    expect(form.isSymbolicLink() || form.isDirectory(), 'data_link/ is a link or a directory').toBe(true);
     expect(existsSync(at('../../../../../sync-data.ps1'))).toBe(false);
     // One target, overridable, made by the two entry scripts, and the helper deletes nothing.
     // Since D125 the target is read from devdata's roots file and data.toml, never spelt.
@@ -896,8 +896,8 @@ describe('the playground step kind', () => {
     expect(source('../../../../vitest.config.ts')).toContain("allow: ['..', dataDirectory()]");
     expect(source('../../../../data.dir.ts')).toContain('realpathSync');
     // The trailing-slash hazard, where a reader meets it.
-    expect(claude).toContain('**Never `rm -rf data/` in Git Bash.**');
-    expect(readme).toContain('never `rm -rf data/`');
+    expect(claude).toContain('**Never `rm -rf data_link/` in Git Bash.**');
+    expect(readme).toContain('never `rm -rf data_link/`');
     for (const item of ['5d010e5', 'Denied ID', 'git clean', '403', 'index.html', '257']) {
       expect(d110, item).toContain(item);
     }
@@ -934,7 +934,7 @@ describe('the playground step kind', () => {
     );
     expect(contracts).toContain('It still computes no metric.]');
     // The NAS is one copy for every branch: what this branch's data does to `main`, and a revert.
-    // Since D130 CLAUDE.md states it of the devdata link, one of the three forms of `data/`.
+    // Since D130 CLAUDE.md states it of the devdata link, one of the three forms of `data_link/`.
     expect(claude.replace(/\s+/g, ' ')).toContain('it is one copy, shared by every branch and every checkout');
     expect(source('../../../../../docs/HISTORY.md').replace(/\s+/g, ' '))
       .toContain('`main` before the merge fails `npm run ci`');
@@ -986,7 +986,7 @@ describe('the playground step kind', () => {
     expect(kind).toContain('**A `demo` replays a recording');
     expect(kind).toContain('`mini-isg`');
     const demos = source('../../../../../docs/subsystems/S13-demos.md').replace(/\s+/g, ' ');
-    for (const item of ['DEMO_PARTS = { DT: 4, DV: 5 }', 'data/demos/m0/', 'D113', 'D114', 'holds a `demo` step to five rules']) {
+    for (const item of ['DEMO_PARTS = { DT: 4, DV: 5 }', 'data_link/demos/m0/', 'D113', 'D114', 'holds a `demo` step to five rules']) {
       expect(demos, item).toContain(item);
     }
     // The counts the branch measured, as the three records state them.
@@ -1036,7 +1036,7 @@ describe('the playground step kind', () => {
   it('the records state as many golden vectors as the file holds', () => {
     // Taken from the file, not bounded from below: a bound passes a count left stale, and a pinned
     // count turns every earlier records test red when a vector is added (D104's branch review).
-    const n = JSON.parse(source('../../../../../data/golden/vectors.json')).cases.length;
+    const n = JSON.parse(source('../../../../../data_link/golden/vectors.json')).cases.length;
     // Since D130 INDEX's NFR table is the map's, its artefacts row S1's, and its former §5 HISTORY.
     const map = source('../../../../../docs/subsystems/README.md');
     const engine = source('../../../../../docs/subsystems/S01-evaluation-engine.md');
@@ -1051,7 +1051,7 @@ describe('the playground step kind', () => {
       expect(frozen, `HISTORY ${text}`).toContain(text);
     }
     expect(stated(readme, /parity (\d+)\/(\d+)/), 'README status').toEqual([String(n), String(n)]);
-    expect(stated(readme, /`data\/golden\/vectors\.json`, ([\w-]+) cases whose/), 'README engine')
+    expect(stated(readme, /`data_link\/golden\/vectors\.json`, ([\w-]+) cases whose/), 'README engine')
       .toEqual([NUMBER_WORDS[n]]);
   });
 

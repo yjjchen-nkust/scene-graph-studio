@@ -1,4 +1,4 @@
-"""Build data/golden/vectors.json.
+"""Build data_link/golden/vectors.json.
 
 This script constructs the *graphs*. Every number under `expect` is hand-computed from the
 definitions in SRS section 4 and written here as a literal, before the engine was run against

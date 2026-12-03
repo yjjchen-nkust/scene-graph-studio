@@ -1,6 +1,6 @@
 """The M0 demonstrations' clip and ten frames, cut from one IndustReal video.
 
-Read from `data/demos/m0/MANIFEST.json`, which `backend/scripts/cut_demo_m0.py` writes. Every later
+Read from `data_link/demos/m0/MANIFEST.json`, which `backend/scripts/cut_demo_m0.py` writes. Every later
 task of the demonstrations reads the same manifest, so a drift here is a drift everywhere.
 """
 

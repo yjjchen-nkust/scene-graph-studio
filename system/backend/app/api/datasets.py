@@ -115,11 +115,11 @@ def get_image_graph(ds: str, image_id: str, include_image: bool = Query(False)) 
                 "dataset": ds,
                 "image_id": image_id,
                 "action_en": (
-                    "Unpack the slice bundle into data/slices/, then run "
+                    "Unpack the slice bundle into data_link/slices/, then run "
                     "`python backend/scripts/verify_bundle.py`."
                 ),
                 "action_zh": (
-                    "請將課程發放的 slice bundle 解壓縮至 data/slices/，"
+                    "請將課程發放的 slice bundle 解壓縮至 data_link/slices/，"
                     "再執行 verify_bundle.py。"
                 ),
             })

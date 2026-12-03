@@ -16,14 +16,14 @@ import { afterAll, describe, expect, it } from 'vitest';
 const CLI = resolve(import.meta.dirname, '../kp_latex.mjs');
 const roots = [];
 
-/** A `system/` directory whose `../data/content/` holds one point, Q1, with one formula and two derivation blocks. */
+/** A `system/` directory whose `../data_link/content/` holds one point, Q1, with one formula and two derivation blocks. */
 function corpus() {
   const root = mkdtempSync(join(tmpdir(), 'sgs-kp-latex-'));
   roots.push(root);
-  mkdirSync(join(root, 'data/content'), { recursive: true });
+  mkdirSync(join(root, 'data_link/content'), { recursive: true });
   mkdirSync(join(root, 'system'), { recursive: true });
-  writeFileSync(join(root, 'data/content/math.json'), JSON.stringify({ Q1: '\\[ a+b \\]' }), 'utf-8');
-  writeFileSync(join(root, 'data/content/deriv.json'), JSON.stringify({ Q1: '\\[ c \\] then \\[ d \\]' }), 'utf-8');
+  writeFileSync(join(root, 'data_link/content/math.json'), JSON.stringify({ Q1: '\\[ a+b \\]' }), 'utf-8');
+  writeFileSync(join(root, 'data_link/content/deriv.json'), JSON.stringify({ Q1: '\\[ c \\] then \\[ d \\]' }), 'utf-8');
   return join(root, 'system');
 }
 

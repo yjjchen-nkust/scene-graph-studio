@@ -16,7 +16,7 @@ export interface RankedRow {
 
 /**
  * Spec §4.1's twelve rows, exactly, rank 1 to 12. Hand-built on ph-001 rather than read from
- * `data/predictions/placeholder/`, whose ranks were not designed for what E3, E4 and E7 need
+ * `data_link/predictions/placeholder/`, whose ranks were not designed for what E3, E4 and E7 need
  * to show; a prediction matches a ground truth exactly when subject id, object id and
  * predicate all agree, since ph-001's object names are distinct. Scores are distinct, so no
  * tie is broken. A test that disagrees with this table is the defect, not the table.

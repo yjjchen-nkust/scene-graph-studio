@@ -16,7 +16,7 @@
  * application survived a fetch it should never have made; interception tells you it never made
  * one, which is what NFR-1 actually states.
  *
- * Nothing here touches the author's `data/`. That directory is read-only to this script, and the
+ * Nothing here touches the author's `data_link/`. That directory is read-only to this script, and the
  * scratch copy is built by `make_placeholders.py`, which every clone can run.
  *
  * Usage:
@@ -117,14 +117,14 @@ console.log(`  data dir    : ${scratch}`);
 //
 // The golden vectors and the content corpus are code, not fetched data, and several modules read
 // them from DATA_DIR. Copy the committed ones across so the scratch directory is a clone's
-// data/, not an empty one -- "never fetched" is about images, not about the repository.
+// data_link/, not an empty one -- "never fetched" is about images, not about the repository.
 const copy = spawnSync(
   PYTHON,
   [
     '-c',
     [
       'import shutil,sys,pathlib',
-      'src=pathlib.Path("../data"); dst=pathlib.Path(sys.argv[1])',
+      'src=pathlib.Path("../data_link"); dst=pathlib.Path(sys.argv[1])',
       'for name in ("golden","content","vlm","predictions","mini-isg"):',
       '    s=src/name',
       '    if s.is_dir(): shutil.copytree(s, dst/name, dirs_exist_ok=True)',

@@ -4,7 +4,7 @@ import type { Note, Release, Split } from './splits';
 /**
  * The arithmetic every playground displays, with no React in it.
  *
- * Separate from the components because `data/content/playground_golden.json` tests these
+ * Separate from the components because `data_link/content/playground_golden.json` tests these
  * functions directly: a golden case states knobs and an expected number, and a component test
  * would have to render to check one. `labs/L3/freq.ts` is split from its lab for the same
  * reason.

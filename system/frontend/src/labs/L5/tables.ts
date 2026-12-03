@@ -1,4 +1,4 @@
-import raw from '../../../../../data/content/indvissgg_tables.json';
+import raw from '../../../../../data_link/content/indvissgg_tables.json';
 
 export interface Table3Row {
   components: string;

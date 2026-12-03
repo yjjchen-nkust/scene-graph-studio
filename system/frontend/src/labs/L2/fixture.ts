@@ -24,7 +24,7 @@ import type { SceneGraph } from 'sgg-metrics';
  * Measured on this fixture, R@50 under the graph constraint at τ = 0.5 is 0.25 / 0.50 / 0.75 for
  * SGDet / SGCls / PredCls, and R@K over K = 1…4 is 0 / 0.25 / 0.50 / 0.75.
  *
- * Synthetic rather than carved from a slice, for the reason `data/LICENCES.md` gives: the image
+ * Synthetic rather than carved from a slice, for the reason `data_link/LICENCES.md` gives: the image
  * is the part that cannot be redistributed, and every lab has to run on a bare clone with no
  * corpora (NFR-1). Four objects and five predictions are few enough to check by hand, which is
  * what makes the worked example in the module a worked example rather than an appeal to output.

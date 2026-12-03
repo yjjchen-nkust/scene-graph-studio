@@ -1,8 +1,8 @@
 """Derive the two files the M0 demonstrations' frontend reads.
 
 `traditional.json` (D-T) and `indvissgg.json` (D-V) are pure functions of what was recorded: the
-ten SceneGraph files under `data/demos/m0/traditional/`, `detections.json`, the vg150-sgb slice,
-and the transcript `data/vlm/transcripts/m0-demo.json`. Nothing is measured or called here. The
+ten SceneGraph files under `data_link/demos/m0/traditional/`, `detections.json`, the vg150-sgb slice,
+and the transcript `data_link/vlm/transcripts/m0-demo.json`. Nothing is measured or called here. The
 shapes are the frontend's contract; the frontend mirrors them in TypeScript.
 
     node tools/py.mjs backend/scripts/build_demo_m0.py           # write both files

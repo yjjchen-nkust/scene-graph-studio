@@ -78,14 +78,14 @@ SGS_BACKEND_PORT=8010 SGS_FRONTEND_PORT=5180 npm start
 ```
 
 **A fresh clone needs the NAS, and nothing more (D109, D110).** Git carries nothing under
-`data/`, and no data file lives in the checkout: `start.ps1` makes `data/` a link to
-the NAS at `raw:WekaExt/scene-graph-studio`, as `devdata pull` does (or to `SGS_DATA_DIR`), and stops and says so when that directory is
+`data_link/`, and no data file lives in the checkout: `start.ps1` makes `data_link/` a link to
+the NAS at `raw:scene-graph-studio`, as `devdata pull` does (or to `SGS_DATA_DIR`), and stops and says so when that directory is
 unreachable. Beyond that no data of any kind is needed: the placeholder slice, six synthetic
 frames, is enough to run every lab. Nothing is downloaded, and nothing needs a GPU.
 
 ### If you are a student
 
-Your instructor will give you a slice bundle. Unzip it into `data/slices/`, then:
+Your instructor will give you a slice bundle. Unzip it into `data_link/slices/`, then:
 
 ```bash
 cd system
@@ -101,7 +101,7 @@ node tools/py.mjs backend/scripts/fetch_images.py --dataset psg # only for datas
 You download the corpora; no script here does. Then:
 
 ```bash
-export SGS_CORPUS_ROOT=/path/to/your/downloads      # defaults to data/_raw/
+export SGS_CORPUS_ROOT=/path/to/your/downloads      # defaults to data_link/_raw/
 cd system
 node tools/py.mjs backend/scripts/cut_slice.py --dataset vg150-sgb
 node tools/py.mjs backend/scripts/bundle_slices.py   # writes dist/…-slices-<date>.zip
@@ -118,7 +118,7 @@ student can check what they received.
 backend/          FastAPI + Pydantic v2. app/eval/ is the authoritative evaluation engine
 packages/         sgg-metrics — the same engine in TypeScript, for in-browser latency
 frontend/         Vite 8 + React 19 + TypeScript + Tailwind 4
-data/             golden vectors, slices, licence findings
+data_link/             golden vectors, slices, licence findings
 tools/            parity harness, linters, the startup script, the knowledge map's validators
 frontend/src/demos/  M0's two recorded demonstrations, D-T (traditional pipeline) and D-V (IndVisSGG's
                     three steps), over one 18 s clip and ten frames; they replay recordings and need no
@@ -140,7 +140,7 @@ Everything else depends on it, so it is specified first, built first, and tested
 
 It exists **twice** — Python (authoritative) and TypeScript (so a lab can score a student's graph
 inside the 100 ms interaction budget without a round trip). The two are held identical by
-`data/golden/vectors.json`, twenty-one cases whose every expected value was computed on paper from
+`data_link/golden/vectors.json`, twenty-one cases whose every expected value was computed on paper from
 the definitions before the engine was run against them. `npm run lint:parity` drives both over
 the same fixtures and fails on any disagreement; it has been verified by deliberately breaking
 one side and confirming it catches it.
@@ -168,13 +168,13 @@ npm run data:fetch -- --bundle industreal     # the 4.7 GB raw video corpus, onl
 ```
 
 `data.drive.json` records each bundle's Drive file id and SHA-256; a download that does not match
-is rejected before anything is placed in `data/`. The folder is
+is rejected before anything is placed in `data_link/`. The folder is
 <https://drive.google.com/drive/folders/1n66Lhspt7vCqkm5Z_-cZgGSJH7jV3qOF>. The core bundle leaves out
 every image whose `bundle_distribute` is not YES and the two journal papers, so `psg`, `vg150-sgb` and
 `indoorvg` report `images_present: false` until you fetch their images from source. The maintainer
 rebuilds the bundles with `npm run data:pack -- --out <dir>`, uploads them, and pastes the ids in.
-`fetch` refuses to write through a link, so a NAS-linked `data/` is never touched. `npm run ci`
-passes on a `data/` filled this way (D131). CI does not use Drive: it reads `fixtures/data`, which
+`fetch` refuses to write through a link, so a NAS-linked `data_link/` is never touched. `npm run ci`
+passes on a `data_link/` filled this way (D131). CI does not use Drive: it reads `fixtures/data`, which
 is in git.
 
 ### From the NAS (the author's machines)
@@ -192,19 +192,19 @@ tells you what to fetch by hand and where to put it.
 Source corpora are downloaded by the instructor. **No script in this repository downloads a
 dataset.**
 
-Nothing under `data/` is committed (D109): not the corpora or slice images, and not the
-slices' annotations and manifests, the placeholder frames, `data/content/`, the golden vectors,
-the predictions or `data/LICENCES.md` either. `.gitignore` ignores the whole directory, and
-`data/` is a directory junction to `raw:WekaExt/scene-graph-studio` on the NAS, the one copy every
+Nothing under `data_link/` is committed (D109): not the corpora or slice images, and not the
+slices' annotations and manifests, the placeholder frames, `data_link/content/`, the golden vectors,
+the predictions or `data_link/LICENCES.md` either. `.gitignore` ignores the whole directory, and
+`data_link/` is a directory junction to `raw:scene-graph-studio` on the NAS, the one copy every
 reader reaches (D110). `SGS_DATA_DIR` names another target; `start.ps1` and `fetch-data.ps1`
 make the link. A harvest, a cut or a fetch writes straight to the NAS, so there is nothing to
-copy afterwards. To remove the link, `rmdir data` or `rm -rf data`, never `rm -rf data/`: with
+copy afterwards. To remove the link, `rmdir data_link` or `rm -rf data_link`, never `rm -rf data_link/`: with
 the trailing slash Git Bash deletes the files on the NAS. The NAS copy is private storage, not
-a route to students: `bundle_distribute` in `data/LICENCES.md` still governs that.
+a route to students: `bundle_distribute` in `data_link/LICENCES.md` still governs that.
 
 On macOS or Linux the link is `ln -s /path/to/scene-graph data`, made by hand at the track root.
 
-`data/LICENCES.md` carries two findings per dataset, because downloading for your own use and
+`data_link/LICENCES.md` carries two findings per dataset, because downloading for your own use and
 handing images to a class are different acts:
 
 | Dataset | annotations | images to students | Basis |
@@ -262,7 +262,7 @@ dataset identifier, and prose uses VG150 only as the published benchmark's name.
 **No fallback locale.** A missing i18n key renders as `⟦key⟧` in development and throws in a
 production build. A silent fallback to English would let a half-translated build look finished.
 
-**Never committed.** `.env`, anything under `data/` (D109), and any API key or token in any
+**Never committed.** `.env`, anything under `data_link/` (D109), and any API key or token in any
 form — including inside teaching content, fixtures and prompt transcripts.
 
 ---
@@ -293,10 +293,10 @@ your own server, or a drag-and-drop host.
 `system/web/knowledge-map/` is a self-contained bilingual page — 93 knowledge points across 12 clusters,
 27 playgrounds, no build step, no dependency to install. Open `index.html` in a browser.
 
-It was **frozen on 2026-09-15** and harvested into `data/content/` as the seed corpus for the MDX
+It was **frozen on 2026-09-15** and harvested into `data_link/content/` as the seed corpus for the MDX
 modules. **The freeze was released on 2026-09-27 (D-23)**, so the page may be extended again. It is
 still the harvest's source: change the page, run `npm run harvest`, whose output lands on the
-NAS through `data/`, and commit the page. It is kept
+NAS through `data_link/`, and commit the page. It is kept
 because it is the only artefact here that runs with no toolchain at all, which makes it the
 last-resort offline fallback, so it must still open from disk with no build step. `npm run ci`
 still validates it so it cannot rot silently.
@@ -327,9 +327,9 @@ that (D-05). The registry says so in both languages rather than offering a butto
 **Predictions come in three tiers, and every figure carries its tier** (D-07):
 
 * `measured` — produced by running the model here. Blocked on licences; see
-  `data/predictions/PROVENANCE.md`.
+  `data_link/predictions/PROVENANCE.md`.
 * `reconstructed` — written to exhibit a behaviour the literature reports, by a script in this
-  repository. Every prediction in `data/predictions/` is currently this tier, and each file says so in its own
+  repository. Every prediction in `data_link/predictions/` is currently this tier, and each file says so in its own
   `provenance.note`.
 * `published` — a figure read off a named table in a named paper, attributed to the paper that
   printed it, which for a re-implementation is not the paper the card is about.
@@ -374,7 +374,7 @@ M11, so authoring that module was transcription rather than a fresh reading.
 
 **Open, and each with a stated reason rather than a silence:**
 
-* The measured prediction tier, blocked on licences (`data/predictions/PROVENANCE.md`).
+* The measured prediction tier, blocked on licences (`data_link/predictions/PROVENANCE.md`).
 * Slides that run past the bottom of a 1024×768 projector. 25 of the then 92 were reviewed and
   accepted as they stand on 2026-09-18 (DEVIATIONS D71; `docs/VERIFICATION.md` §8). The eleven
   playgrounds too tall for one panel are split across steps (D96 to D98, D106, D111), and every part fits

@@ -37,9 +37,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r backend/requirements.txt
-      # data/ is a local directory or link holding the full corpus and is not in the repository.
+      # data_link/ is a local directory or link holding the full corpus and is not in the repository.
       # The runner reads the 6 MB fixture in its place.
-      - run: ln -s fixtures/data ../data
+      - run: ln -s fixtures/data ../data_link
       - run: npm ci
       - run: npm run ci
 
@@ -62,7 +62,7 @@ jobs:
           node-version: '22.12'
           cache: npm
           cache-dependency-path: system/package-lock.json
-      - run: ln -s fixtures/data ../data
+      - run: ln -s fixtures/data ../data_link
       - run: npm ci
       - run: npm run harvest
       - run: npm run build:metrics

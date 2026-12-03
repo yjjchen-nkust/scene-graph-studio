@@ -1,11 +1,11 @@
 """Cut the M0 demonstrations' clip and ten frames from IndustReal.
 
-Reads `data/_raw/industreal/all_rgb_videos.zip` and writes `data/demos/m0/clip.mp4`,
-`data/demos/m0/frames/m0-demo-088.jpg` to `m0-demo-106.jpg` and `data/demos/m0/MANIFEST.json`.
+Reads `data_link/_raw/industreal/all_rgb_videos.zip` and writes `data_link/demos/m0/clip.mp4`,
+`data_link/demos/m0/frames/m0-demo-088.jpg` to `m0-demo-106.jpg` and `data_link/demos/m0/MANIFEST.json`.
 
 **The licence gate comes first.** The frames are IndustReal frames under the finding recorded in
-`data/mini-isg/LICENCE.md`: Apache-2.0, verified on the 4TU data record for the data and not only
-the code. This script refuses to run until `data/LICENCES.md` carries a `demos-m0` row (D-18), so a
+`data_link/mini-isg/LICENCE.md`: Apache-2.0, verified on the 4TU data record for the data and not only
+the code. This script refuses to run until `data_link/LICENCES.md` carries a `demos-m0` row (D-18), so a
 cut without its licence entry cannot happen by accident.
 
 Deterministic: same archive, same times, same encoder settings. A reader can rerun it and compare
@@ -100,10 +100,10 @@ def main() -> None:
     if not licence_row_present():
         raise SystemExit(
             f"{LICENCES} has no `demos-m0` row. Write it first (D-18); "
-            "see data/mini-isg/LICENCE.md."
+            "see data_link/mini-isg/LICENCE.md."
         )
     if not ARCHIVE.is_file():
-        raise SystemExit(f"{ARCHIVE} is not here. Download it first; see data/mini-isg/LICENCE.md.")
+        raise SystemExit(f"{ARCHIVE} is not here. Download it first; see data_link/mini-isg/LICENCE.md.")
 
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
     clip_path = DEMO_DIR / "clip.mp4"

@@ -1,5 +1,5 @@
-import assignment from '../../../../data/content/assignment.json';
-import raw from '../../../../data/content/kp.json';
+import assignment from '../../../../data_link/content/assignment.json';
+import raw from '../../../../data_link/content/kp.json';
 import { getMeta } from '../content/registry';
 
 export interface KnowledgePoint {

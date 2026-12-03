@@ -20,7 +20,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: { '/api': BACKEND, '/images': BACKEND },
-    // The demos' clip and frames and the playgrounds' photographs are imported from data/,
+    // The demos' clip and frames and the playgrounds' photographs are imported from data_link/,
     // which is a sibling of system/ and a link to the NAS (D110). Vite serves a file outside
     // this list as index.html with status 200, so a <video> reported a demuxer error and an
     // <img> a broken image while the build, which bundles them, showed both. The guard checks

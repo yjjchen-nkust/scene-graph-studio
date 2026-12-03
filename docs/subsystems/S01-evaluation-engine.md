@@ -20,7 +20,7 @@ S1 scores a predicted scene graph against a ground-truth one: the match relation
 | `system/backend/tests/test_metrics.py` | Tests of the recall metrics |
 | `system/backend/tests/test_pairing.py` | Tests of mask pairing |
 | `system/backend/tests/test_rle.py` | Tests of the RLE decoder |
-| `data/golden/vectors.json` | The golden vectors read by both engines (NAS) |
+| `data_link/golden/vectors.json` | The golden vectors read by both engines (NAS) |
 
 ## 3. Interfaces
 
@@ -34,7 +34,7 @@ S1 scores a predicted scene graph against a ground-truth one: the match relation
 
 - S2 (every non-empty module of `app/eval/` but `metrics.py` imports `app.schema`; `run_golden.py` and `build_golden.py` import `DATA_DIR` from `app.settings`, and `build_golden.py` also `require_data_dir`).
 - S14 (`system/tools/parity.mjs` imports `pythonPath` from `system/tools/py.mjs`).
-- S15 (`parity.mjs`, `test_golden.py` and `engine.test.ts` read `data/golden/vectors.json` through the `data/` link, whose CI copy is `fixtures/data/golden/vectors.json`).
+- S15 (`parity.mjs`, `test_golden.py` and `engine.test.ts` read `data_link/golden/vectors.json` through the `data_link/` link, whose CI copy is `fixtures/data/golden/vectors.json`).
 
 ## 4. Current rules
 
@@ -70,7 +70,7 @@ S1 scores a predicted scene graph against a ground-truth one: the match relation
 30. A graph that repeats an `object_id` is refused by both engines, because the constraint key is the id pair: Python in the schema, whose one validator reports a repeated id and a dangling reference together, and TypeScript in `toTriplets`, which throws. [D100] [D102]
 31. The RLE decoder clips each run to the mask before using it. `decode` writes exactly H × W pixels, and `mask_iou` sweeps the two masks' foreground intervals, so its cost follows the runs and not the pixels. [D122] [`system/backend/app/eval/rle.py`]
 32. The TypeScript RLE accumulates run lengths with arithmetic rather than 32-bit bit operations and agrees with Python for every value below 2⁵³. The one difference left lies below the schema: counts that end inside a group raise in Python and read the missing group as zero in TypeScript, and the schema refuses such counts before either engine sees them. [D122] [`system/packages/sgg-metrics/src/rle.ts`]
-33. The golden vectors are one file, `data/golden/vectors.json`, at schema version 1, which both engines load from disk and neither embeds. [D-16]
+33. The golden vectors are one file, `data_link/golden/vectors.json`, at schema version 1, which both engines load from disk and neither embeds. [D-16]
 34. Every expected value in a vector is computed by hand from the definitions before the engine runs, `hand_checked` records that, and the case's `why` writes out the arithmetic. Engine output is never pasted into an expectation. [D-16] [`system/backend/scripts/build_golden.py`]
 35. `build_golden.py` builds every vector, and re-running it reproduces the committed `vectors.json` byte for byte. [D99] [D104]
 36. There are 21 vectors, `gv-001` to `gv-021`. [D105] [VERIFICATION §28]

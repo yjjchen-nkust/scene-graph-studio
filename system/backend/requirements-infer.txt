@@ -22,10 +22,10 @@
 #   * RelTR. `yrcong/RelTR` declares no licence at all (the GitHub API reports `license: null`),
 #     so it is neither vendored nor installed from here. Clone it yourself and point
 #     SGS_RELTR_PATH at the clone. See DEVIATIONS D41.
-#   * Any checkpoint. Weights live under data/checkpoints/<model>/, which is git-ignored, and are
+#   * Any checkpoint. Weights live under data_link/checkpoints/<model>/, which is git-ignored, and are
 #     downloaded by hand from each project's own distribution.
 #   * detectron2. It does not build against a current torch on Windows; the spike and its exact
-#     failure are recorded in data/predictions/PROVENANCE.md.
+#     failure are recorded in data_link/predictions/PROVENANCE.md.
 --extra-index-url https://download.pytorch.org/whl/cu128
 torch==2.10.0+cu128        # CUDA 12.8 build; torch.version.cuda reports 12.8
 torchvision==0.25.0+cu128  # must match torch's build, not merely its release

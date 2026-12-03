@@ -27,7 +27,7 @@ S9 draws a scene graph and the numbers scored on it: the SVG overlay that puts b
 - S10 (`ImageOverlay`, `DiffLegend`, `MetricReadout` and `WarningList` import `useLocale` from `system/frontend/src/i18n/useLocale.ts`, and the tests of the last two import `setLocale`).
 - S12 (`system/frontend/src/components/MetricReadout.tsx` imports `decimals` from `system/frontend/src/playgrounds/logic.ts`).
 - S7 (`system/frontend/src/components/test/MetricReadout.test.tsx` imports `BOARDS`, `Leaderboards`, `PaperCard` and `PAPERS` from `system/frontend/src/pages/`).
-- S15 (the same test reads `data/content/leaderboards.json` and `data/content/papers.json` through the `data/` link, whose CI copy is `fixtures/data`).
+- S15 (the same test reads `data_link/content/leaderboards.json` and `data_link/content/papers.json` through the `data_link/` link, whose CI copy is `fixtures/data`).
 
 ## 4. Current rules
 

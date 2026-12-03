@@ -1,7 +1,7 @@
 """The mini-ISG teaching set: its vocabulary, and the annotations built against it.
 
 The set is forty frames of a STEMFIE construction-toy assembly bench, cut from IndustReal.
-`data/mini-isg/README.md` states in both languages that the scenes are "industrial-like" --
+`data_link/mini-isg/README.md` states in both languages that the scenes are "industrial-like" --
 IndustReal's own word -- and that there is no robot arm, no conveyor and no terminal block in
 them. A vocabulary written for a factory floor would therefore ask the model for entities that
 are not there, which is the failure mode §3.2 of the anchor paper calls a redundant entity, built
@@ -25,7 +25,7 @@ FACTORY_FLOOR = ("robot arm", "conveyor", "terminal", "panel", "workcell")
 def test_the_vocabulary_names_nothing_the_frames_do_not_contain():
     for term in FACTORY_FLOOR:
         assert term not in O_ISG, (
-            f"{term!r} is in the mini-ISG object set, and data/mini-isg/README.md states it is "
+            f"{term!r} is in the mini-ISG object set, and data_link/mini-isg/README.md states it is "
             f"in none of the frames"
         )
 

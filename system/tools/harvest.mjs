@@ -17,7 +17,7 @@
 // out the three declarations and evaluating those alone is what keeps this a data extraction
 // rather than a page load.
 //
-// Paths are relative to system/, where npm runs. data/ stayed at the track root.
+// Paths are relative to system/, where npm runs. data_link/ stayed at the track root.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { DATA_DIR, requireDataDir } from './data_dir.mjs';
@@ -104,7 +104,7 @@ if (problems.length) {
   process.exit(1);
 }
 
-// Through the link only: `recursive` would otherwise make data/ itself, a real directory where the
+// Through the link only: `recursive` would otherwise make data_link/ itself, a real directory where the
 // link belongs (D125).
 try {
   requireDataDir();

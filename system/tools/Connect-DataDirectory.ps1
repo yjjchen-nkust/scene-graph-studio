@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-    Make the track's data/ a link to the directory that holds the data, the NAS by default (D110).
+    Make the track's data_link/ a link to the directory that holds the data, the NAS by default (D110).
 
 .DESCRIPTION
-    No file of data/ lives in the checkout. data/ is a directory junction to SGS_DATA_DIR, or,
+    No file of data_link/ lives in the checkout. data_link/ is a directory junction to SGS_DATA_DIR, or,
     when that is unset, to the place data.toml's `source` names under remotex devdata's machine
-    roots (D125), so every reader of data/ reaches the one copy: the backend, the Node tools, the
+    roots (D125), so every reader of data_link/ reaches the one copy: the backend, the Node tools, the
     PowerShell scripts, and the frontend's build-time imports, whose JSON types need a path the
     compiler can follow. No tracked file spells the location: data.toml names it by root, and
     the roots file, outside every repository, maps the root to a folder on this machine. This
@@ -15,7 +15,7 @@
     share; for a \\server\share target a symbolic link is tried instead, which needs one of the
     two.
 
-    Dot-source this file, then call Connect-DataDirectory. It returns $null when data/ is a link
+    Dot-source this file, then call Connect-DataDirectory. It returns $null when data_link/ is a link
     to the target, and otherwise a sentence saying what is wrong; it never deletes or moves a
     file.
 #>
@@ -23,7 +23,7 @@
 function Get-DataTarget {
     <#
     .OUTPUTS
-        Where data/ links to: SGS_DATA_DIR when set; otherwise data.toml's `source`, its root read
+        Where data_link/ links to: SGS_DATA_DIR when set; otherwise data.toml's `source`, its root read
         from devdata's roots file (DEVDATA_ROOTS_FILE, else ~/.config/devdata/roots.toml), as
         `devdata pull` reads them. $null when neither says.
     #>
@@ -58,16 +58,16 @@ function Connect-DataDirectory {
         return "No data location is configured. Install remotex's devdata and write its roots file " +
             "(roots.toml.example in remotex) with the root data.toml names, or set SGS_DATA_DIR."
     }
-    $link = Join-Path $Track 'data'
+    $link = Join-Path $Track 'data_link'
     $item = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
     if ($item -and $item.LinkType) {
         $points = @($item.Target)[0].TrimEnd('\', '/')
-        if ($points -ne $Target) { return "data/ links to $points, not to $Target. Remove the link (rmdir data) and rerun." }
-        if (-not (Test-Path -LiteralPath $link)) { return "data/ links to $Target, which is unreachable. Mount the NAS, or set SGS_DATA_DIR." }
+        if ($points -ne $Target) { return "data_link/ links to $points, not to $Target. Remove the link (rmdir data_link) and rerun." }
+        if (-not (Test-Path -LiteralPath $link)) { return "data_link/ links to $Target, which is unreachable. Mount the NAS, or set SGS_DATA_DIR." }
         return $null
     }
     if ($item) {
-        return "data/ is a real directory. No data lives in the checkout since D110: move its files to $Target, remove it, and rerun."
+        return "data_link/ is a real directory. No data lives in the checkout since D110: move its files to $Target, remove it, and rerun."
     }
     if (-not (Test-Path -LiteralPath $Target)) {
         return "The data directory $Target is unreachable. Mount the NAS, or set SGS_DATA_DIR to where the data is."
@@ -76,7 +76,7 @@ function Connect-DataDirectory {
     try {
         New-Item -ItemType $type -Path $link -Target $Target -ErrorAction Stop | Out-Null
     } catch {
-        return "Could not create data/ as a $type to ${Target}: $($_.Exception.Message)"
+        return "Could not create data_link/ as a $type to ${Target}: $($_.Exception.Message)"
     }
     return $null
 }

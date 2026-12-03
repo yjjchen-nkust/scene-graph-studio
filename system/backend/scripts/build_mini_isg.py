@@ -1,9 +1,9 @@
 """Build the two mini-ISG artefacts from the one authored file.
 
-    data/mini-isg/authoring.json      the source: per frame, the objects with boxes, the step-1
+    data_link/mini-isg/authoring.json      the source: per frame, the objects with boxes, the step-1
                                       draft, and the corrected triplet set
-      -> data/vlm/transcripts/mini-isg-step1.json   the drafts, keyed on the real step-1 prompt
-      -> data/slices/mini-isg/annotations.json      the corrected reference set
+      -> data_link/vlm/transcripts/mini-isg-step1.json   the drafts, keyed on the real step-1 prompt
+      -> data_link/slices/mini-isg/annotations.json      the corrected reference set
 
 Two outputs from one source rather than three hand-maintained files: a draft and an annotation
 that drifted apart would make the lab's correction count a comparison of two unrelated things.

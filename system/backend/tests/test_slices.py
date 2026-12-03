@@ -47,7 +47,7 @@ def test_no_annotations_are_committed_for_an_uncleared_dataset():
     for path in (DATA_DIR / "slices").glob("*/annotations.json"):
         ds = path.parent.name
         assert gates_for(ds).annotations_commit, (
-            f"{ds} has committed annotations but data/LICENCES.md does not clear "
+            f"{ds} has committed annotations but data_link/LICENCES.md does not clear "
             f"annotations_commit for it"
         )
 
@@ -211,8 +211,8 @@ def test_a_cut_slice_reports_the_distribution_its_licence_cleared():
     """`distribution_mode` reads MANIFEST.json out of the slice directory, and a manifest
     written anywhere else is a manifest the application cannot see.
 
-    mini-ISG shipped its manifest to `data/mini-isg/` because the plan named that path, so the
-    slice answered `none` although `data/LICENCES.md` had cleared it for the bundle, and
+    mini-ISG shipped its manifest to `data_link/mini-isg/` because the plan named that path, so the
+    slice answered `none` although `data_link/LICENCES.md` had cleared it for the bundle, and
     `image_file` fell back to guessing the extension instead of reading the recorded sha256.
     Nothing failed: the guess happened to be right.
     """
@@ -220,7 +220,7 @@ def test_a_cut_slice_reports_the_distribution_its_licence_cleared():
         if not images_present(ds):
             continue
         assert distribution_mode(ds) != "none", (
-            f"{ds} has images cut but no MANIFEST.json in data/slices/{ds}/; the application "
+            f"{ds} has images cut but no MANIFEST.json in data_link/slices/{ds}/; the application "
             f"cannot tell how students obtain them"
         )
         if gates_for(ds).bundle_distribute:
@@ -353,4 +353,4 @@ def test_an_explicit_corpus_root_is_not_moved_by_the_data_dir(monkeypatch, tmp_p
 def test_data_dir_defaults_to_the_tracked_data_directory():
     from app.settings import DATA_DIR, TRACK_ROOT
 
-    assert DATA_DIR == TRACK_ROOT / "data"
+    assert DATA_DIR == TRACK_ROOT / "data_link"

@@ -1,4 +1,4 @@
-"""Author data/content/papers.json.
+"""Author data_link/content/papers.json.
 
 Two rules govern every row, and both come from decision D-21.
 
@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[2] / "data" / "content" / "papers.json"
+OUT = Path(__file__).resolve().parents[2] / "data_link" / "content" / "papers.json"
 
 # ── the tables this project has actually opened ───────────────────────────────────────────────
 #

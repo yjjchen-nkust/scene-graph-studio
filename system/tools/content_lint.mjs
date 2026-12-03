@@ -12,8 +12,8 @@ import { posix } from 'node:path';
 const problems = [];
 
 // ---- golden vectors -------------------------------------------------------
-const golden = JSON.parse(readFileSync('../data/golden/vectors.json', 'utf-8'));
-if (golden.$schema_version !== 1) problems.push('data/golden/vectors.json: unknown schema version');
+const golden = JSON.parse(readFileSync('../data_link/golden/vectors.json', 'utf-8'));
+if (golden.$schema_version !== 1) problems.push('data_link/golden/vectors.json: unknown schema version');
 
 const ids = new Set();
 for (const c of golden.cases) {
@@ -33,7 +33,7 @@ for (const c of golden.cases) {
 }
 
 // ---- licence gates --------------------------------------------------------
-const LICENCES = '../data/LICENCES.md';
+const LICENCES = '../data_link/LICENCES.md';
 const gates = new Map();
 for (const line of readFileSync(LICENCES, 'utf-8').split('\n')) {
   if (!line.startsWith('|')) continue;
@@ -46,7 +46,7 @@ for (const line of readFileSync(LICENCES, 'utf-8').split('\n')) {
 if (gates.size === 0) problems.push(`${LICENCES}: no dataset rows parsed`);
 
 // A committed annotations.json implies the annotations_commit gate is cleared. D-08.
-const SLICES = '../data/slices';
+const SLICES = '../data_link/slices';
 if (existsSync(SLICES)) {
   for (const ds of readdirSync(SLICES)) {
     if (!existsSync(`${SLICES}/${ds}/annotations.json`)) continue;
@@ -304,13 +304,13 @@ function frontmatter(source, where) {
   return out;
 }
 
-const POINTS = JSON.parse(readFileSync('../data/content/kp.json', 'utf-8'));
+const POINTS = JSON.parse(readFileSync('../data_link/content/kp.json', 'utf-8'));
 const KP = new Set(POINTS.map((p) => p.id));
 
 // Which module teaches each point. A separate file from kp.json on purpose: kp.json is harvest
 // output and `npm run harvest` rewrites it wholesale, so an editorial field stored there is
 // erased by the next CI run. D29.
-const ASSIGNMENT = JSON.parse(readFileSync('../data/content/assignment.json', 'utf-8')).modules;
+const ASSIGNMENT = JSON.parse(readFileSync('../data_link/content/assignment.json', 'utf-8')).modules;
 
 // The registered playgrounds, read from the mount table rather than from a list beside it. A
 // regex over a .tsx file is crude, and the alternative is a second list that can disagree with
@@ -351,7 +351,7 @@ const demoTagsOf = (text) =>
 const demoTagText = (id, part) => `<Demo id="${id}"${partAttrText(part)} />`;
 
 const PLAYGROUND_GOLDEN = JSON.parse(
-  readFileSync('../data/content/playground_golden.json', 'utf-8'),
+  readFileSync('../data_link/content/playground_golden.json', 'utf-8'),
 );
 
 // The playground golden cases. Not beside the evaluation engine's golden-vector check at the top
@@ -414,9 +414,9 @@ if (unassigned.length) {
   problems.push(`${unassigned.length} knowledge point(s) belong to no module: ` +
                 unassigned.map((p) => p.id).join(', '));
 }
-const PAPERS = existsSync('../data/content/papers.json')
+const PAPERS = existsSync('../data_link/content/papers.json')
   // `key`, not `id`: contracts §3.2 names the field `key` and every module claim cites one.
-  ? new Set(JSON.parse(readFileSync('../data/content/papers.json', 'utf-8')).map((p) => p.key))
+  ? new Set(JSON.parse(readFileSync('../data_link/content/papers.json', 'utf-8')).map((p) => p.key))
   : null;
 
 const modules = new Map();
@@ -814,7 +814,7 @@ for (const [kp, uses] of [...mountedBy].sort()) {
 }
 
 // A demo's parts are 1 to DEMO_PARTS[id], on consecutive steps of one module, in order (rule 3),
-// and its recorded artefact exists under data/ with a provenance object (rule 4). Judged after
+// and its recorded artefact exists under data_link/ with a provenance object (rule 4). Judged after
 // every module has been walked, because no single module's body can see another's.
 for (const [demo, uses] of [...demoUses].sort()) {
   const parts = DEMO_PARTS.get(demo);
@@ -842,21 +842,21 @@ for (const [demo, uses] of [...demoUses].sort()) {
   if (!artefact) {
     defect = 'DEMO_ARTEFACTS names no artefact for it';
   } else if (!posix.normalize(artefact.replaceAll('\\', '/')).startsWith('demos/')) {
-    // Spec §5 rule 4: a recording lies under data/demos/, and `../` or an absolute path leaves it.
+    // Spec §5 rule 4: a recording lies under data_link/demos/, and `../` or an absolute path leaves it.
     // existsSync on Windows reads `\` as a separator, so `demos/..\x` leaves it too.
-    defect = `its artefact '${artefact}' does not lie under demos/ (relative to data/)`;
-  } else if (!existsSync(`../data/${artefact}`)) {
-    defect = `its artefact data/${artefact} does not exist`;
+    defect = `its artefact '${artefact}' does not lie under demos/ (relative to data_link/)`;
+  } else if (!existsSync(`../data_link/${artefact}`)) {
+    defect = `its artefact data_link/${artefact} does not exist`;
   } else {
     let recorded = null;
     try {
-      recorded = JSON.parse(readFileSync(`../data/${artefact}`, 'utf-8'));
+      recorded = JSON.parse(readFileSync(`../data_link/${artefact}`, 'utf-8'));
     } catch {
-      defect = `its artefact data/${artefact} is not JSON`;
+      defect = `its artefact data_link/${artefact} is not JSON`;
     }
     const p = recorded?.provenance;
     if (!defect && (typeof p !== 'object' || p === null || Array.isArray(p))) {
-      defect = `its artefact data/${artefact} carries no provenance object`;
+      defect = `its artefact data_link/${artefact} carries no provenance object`;
     }
   }
   if (defect) {
@@ -874,7 +874,7 @@ for (const [demo, uses] of [...demoUses].sort()) {
 // against every digit of the quote run together, which passed a wrong column and a number
 // straddling two others (D94). A null is a figure the source does not state, and it still
 // carries the passage that does not state it.
-const SPLITS_FILE = '../data/content/vg150_splits.json';
+const SPLITS_FILE = '../data_link/content/vg150_splits.json';
 const SPLITS = existsSync(SPLITS_FILE) ? JSON.parse(readFileSync(SPLITS_FILE, 'utf-8')) : null;
 /** The whole numbers of a quote, thousands separated by a comma or a single space ("68 538"). */
 const numbersOf = (text) =>

@@ -12,7 +12,7 @@
 
     NFR-1: the application runs with no corpora and no bundle. The placeholder slice is
     generated locally and every lab is demonstrable on it. Real slices are a separate,
-    optional step -- see .\fetch-data.ps1. It does need data/, which is a link this script
+    optional step -- see .\fetch-data.ps1. It does need data_link/, which is a link this script
     makes to the NAS, where data.toml's source names it under devdata's machine roots, or to
     SGS_DATA_DIR (D110, D125); `devdata pull` makes the same link.
 
@@ -57,8 +57,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-# The machinery lives under system/; data/ and docs/ stayed at the track root.
-# $track is where data/ is, $system is where package.json and the backend are.
+# The machinery lives under system/; data_link/ and docs/ stayed at the track root.
+# $track is where data_link/ is, $system is where package.json and the backend are.
 $track  = $PSScriptRoot
 $system = Join-Path $PSScriptRoot 'system'
 Set-Location -LiteralPath $track
@@ -80,8 +80,8 @@ Write-Host ''
 Write-Host '  Scene Graph Studio' -ForegroundColor White
 Write-Host ''
 
-# ---- data/ is a link to the NAS (D110) ----------------------------------------------------
-# No file of data/ lives in the checkout; git carries none (D109) and the link reaches the one
+# ---- data_link/ is a link to the NAS (D110) ----------------------------------------------------
+# No file of data_link/ lives in the checkout; git carries none (D109) and the link reaches the one
 # copy. Made before any install, so a machine that cannot reach the data says so first.
 . (Join-Path $system 'tools/Connect-DataDirectory.ps1')
 $dataProblem = Connect-DataDirectory -Track $track
@@ -137,14 +137,14 @@ if (-not $SkipInstall) {
 }
 
 # ---- The placeholder slice (NFR-1) --------------------------------------------------------
-# Generated, never downloaded, and gated by data/LICENCES.md like every other dataset --
+# Generated, never downloaded, and gated by data_link/LICENCES.md like every other dataset --
 # it clears because it is this repository's own output and no third party holds rights in it.
-if (-not (Test-Path 'data/slices/placeholder/annotations.json')) {
+if (-not (Test-Path 'data_link/slices/placeholder/annotations.json')) {
     Write-Step 'generating the placeholder slice'
     & $Python (Join-Path $system 'backend/scripts/make_placeholders.py')
     if ($LASTEXITCODE -ne 0) {
         Stop-With 'Could not generate the placeholder slice.' `
-                  'If it names data/LICENCES.md, that row must read YES for annotations_commit.'
+                  'If it names data_link/LICENCES.md, that row must read YES for annotations_commit.'
     }
 } else {
     Write-Ok 'placeholder slice present'
@@ -152,8 +152,8 @@ if (-not (Test-Path 'data/slices/placeholder/annotations.json')) {
 
 # ---- Say what data is actually available, before the browser opens ------------------------
 $cutSlices = @()
-if (Test-Path 'data/slices') {
-    $cutSlices = @(Get-ChildItem 'data/slices' -Directory |
+if (Test-Path 'data_link/slices') {
+    $cutSlices = @(Get-ChildItem 'data_link/slices' -Directory |
         Where-Object { $_.Name -ne 'placeholder' -and (Test-Path (Join-Path $_.FullName 'annotations.json')) } |
         ForEach-Object { $_.Name })
 }

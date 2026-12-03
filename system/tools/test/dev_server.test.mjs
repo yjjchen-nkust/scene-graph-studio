@@ -5,9 +5,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /**
  * The dev server, started from `frontend/vite.config.ts` as `npm start` starts it, asked for what
- * the pages import from `data/`.
+ * the pages import from `data_link/`.
  *
- * `data/` is a sibling of `system/`, and a link whose real path is elsewhere (D110), and Vite
+ * `data_link/` is a sibling of `system/`, and a link whose real path is elsewhere (D110), and Vite
  * serves a file outside `server.fs.allow` as the application's `index.html` with status 200. A
  * `<video>` handed that HTML reports a demuxer error, an `<img>` a broken image, and nothing in
  * the terminal says why: D-T's and D-V's clip and every playground photograph failed so under
@@ -15,7 +15,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
  */
 
 const FRONTEND = resolve(import.meta.dirname, '../../frontend');
-const DATA = realpathSync(resolve(import.meta.dirname, '../../../data'));
+const DATA = realpathSync(resolve(import.meta.dirname, '../../../data_link'));
 
 let server;
 let origin;
@@ -40,7 +40,7 @@ afterAll(async () => {
 /** The URL Vite writes for a file outside its root: `/@fs/` and the real path, forward slashes. */
 const fsUrl = (relative) => `${origin}/@fs/${resolve(DATA, relative).replaceAll('\\', '/').replace(/^\//, '')}`;
 
-describe('the dev server serves what the pages import from data/', () => {
+describe('the dev server serves what the pages import from data_link/', () => {
   it("serves D-T's and D-V's clip as a video, not as the application's page", async () => {
     const response = await fetch(fsUrl('demos/m0/clip.mp4'));
     expect(response.status).toBe(200);
@@ -54,7 +54,7 @@ describe('the dev server serves what the pages import from data/', () => {
     expect((await response.arrayBuffer()).byteLength).toBe(100);
   });
 
-  it('still answers a JSON module from data/ as JavaScript, which Vite transforms', async () => {
+  it('still answers a JSON module from data_link/ as JavaScript, which Vite transforms', async () => {
     const response = await fetch(`${fsUrl('content/leaderboards.json')}?import`);
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toMatch(/javascript/);

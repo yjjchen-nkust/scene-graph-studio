@@ -12,8 +12,8 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const MATH = JSON.parse(readFileSync('../data/content/math.json', 'utf-8'));
-const DERIV = JSON.parse(readFileSync('../data/content/deriv.json', 'utf-8'));
+const MATH = JSON.parse(readFileSync('../data_link/content/math.json', 'utf-8'));
+const DERIV = JSON.parse(readFileSync('../data_link/content/deriv.json', 'utf-8'));
 
 /** Split a harvested string into its display blocks and re-delimit each one. */
 export function blocks(raw) {

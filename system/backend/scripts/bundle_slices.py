@@ -1,9 +1,9 @@
 """Pack the cut slice images into the one zip the class receives.
 
 Students never download Visual Genome, PSG or VRD (decision D-08). They receive this file out
-of band -- LMS, shared drive, USB -- unzip it into data/slices/, and run verify_bundle.py.
+of band -- LMS, shared drive, USB -- unzip it into data_link/slices/, and run verify_bundle.py.
 
-A dataset enters the bundle only if data/LICENCES.md clears its bundle_distribute gate.
+A dataset enters the bundle only if data_link/LICENCES.md clears its bundle_distribute gate.
 Downloading a corpus for one own use and distributing images to a class are different acts,
 and only the second needs clearing.
 """
@@ -34,7 +34,7 @@ def main() -> None:
 
     for ds in skipped:
         print(
-            f"skipping {ds}: data/LICENCES.md does not clear bundle_distribute. Establish "
+            f"skipping {ds}: data_link/LICENCES.md does not clear bundle_distribute. Establish "
             f"whether the licence permits distributing individual images to enrolled students, "
             f"fill the row, and set the cell to YES. UNCLEAR counts as NO."
         )

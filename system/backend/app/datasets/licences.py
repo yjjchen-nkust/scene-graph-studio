@@ -1,4 +1,4 @@
-"""The two licence gates of decision D-08, read from data/LICENCES.md.
+"""The two licence gates of decision D-08, read from data_link/LICENCES.md.
 
 Downloading a corpus for one's own use and distributing images to a class are different acts.
 `annotations_commit` gates what may enter this repository; `bundle_distribute` gates what may
@@ -67,7 +67,7 @@ def gates_for(dataset: str) -> Gates:
 def require_annotations_commit(dataset: str) -> None:
     if not gates_for(dataset).annotations_commit:
         raise SystemExit(
-            f"refusing to write annotations for {dataset!r}: data/LICENCES.md does not clear "
+            f"refusing to write annotations for {dataset!r}: data_link/LICENCES.md does not clear "
             f"annotations_commit. Read the source's own licence statement, fill the row "
             f"(licence, statement URL, date checked) and set the cell to YES. "
             f"UNCLEAR counts as NO."
@@ -77,7 +77,7 @@ def require_annotations_commit(dataset: str) -> None:
 def require_bundle_distribute(dataset: str) -> None:
     if not gates_for(dataset).bundle_distribute:
         raise SystemExit(
-            f"refusing to bundle {dataset!r}: data/LICENCES.md does not clear "
+            f"refusing to bundle {dataset!r}: data_link/LICENCES.md does not clear "
             f"bundle_distribute. Establish whether the licence permits distributing individual "
             f"images to enrolled students, fill the row and set the cell to YES. "
             f"UNCLEAR counts as NO."

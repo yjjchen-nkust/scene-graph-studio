@@ -1,5 +1,5 @@
 import type { ReportedConstraint, ReportedProtocol } from 'sgg-metrics';
-import raw from '../../../../data/content/papers.json';
+import raw from '../../../../data_link/content/papers.json';
 
 export interface ReportedNumber {
   dataset: string;

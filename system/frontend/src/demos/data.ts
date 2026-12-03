@@ -1,12 +1,12 @@
 import type { BBox } from 'sgg-metrics';
-import CLIP from '../../../../data/demos/m0/clip.mp4?url';
-import manifestRaw from '../../../../data/demos/m0/MANIFEST.json';
-import vlmRaw from '../../../../data/demos/m0/indvissgg.json';
-import traditionalRaw from '../../../../data/demos/m0/traditional.json';
+import CLIP from '../../../../data_link/demos/m0/clip.mp4?url';
+import manifestRaw from '../../../../data_link/demos/m0/MANIFEST.json';
+import vlmRaw from '../../../../data_link/demos/m0/indvissgg.json';
+import traditionalRaw from '../../../../data_link/demos/m0/traditional.json';
 
 /**
  * The one place a demo's data comes from: the two derived files `build_demo_m0.py` writes, the
- * clip and its ten frames, all under `data/demos/m0/`.
+ * clip and its ten frames, all under `data_link/demos/m0/`.
  *
  * Imported at build time, as `playgrounds/slice.ts` imports its slice, so a demo replays what was
  * recorded with no backend, no network and no model running (NFR-1). The types below restate the
@@ -191,7 +191,7 @@ export const CLIP_SIZE: { width: number; height: number } = {
 
 // Vite resolves these at build time and emits them as assets on this origin, as
 // `playgrounds/images.ts` does for the placeholder slice.
-const FRAME_URLS = import.meta.glob('../../../../data/demos/m0/frames/*.jpg', {
+const FRAME_URLS = import.meta.glob('../../../../data_link/demos/m0/frames/*.jpg', {
   eager: true,
   query: '?url',
   import: 'default',

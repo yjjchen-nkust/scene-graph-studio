@@ -7,7 +7,7 @@ import { encodeCounts, decodeCounts, maskIou } from '../src/rle.js';
 
 const TOL = 1e-9;
 const cases = JSON.parse(
-  readFileSync(new URL('../../../../data/golden/vectors.json', import.meta.url), 'utf-8'),
+  readFileSync(new URL('../../../../data_link/golden/vectors.json', import.meta.url), 'utf-8'),
 ).cases as Array<Record<string, any>>;
 
 describe('box iou', () => {

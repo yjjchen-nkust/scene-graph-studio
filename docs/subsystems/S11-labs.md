@@ -25,7 +25,7 @@ S11 is the eight interactive labs, L1 to L8, reached at `/lab/:labId`: the labs 
 - S9 (`system/frontend/src/labs/L1/TripletBuilder.tsx` imports `ImageOverlay`, `SceneGraphView`, `DiffLegend`, `MetricReadout` and `WarningList`; L2 imports `MetricReadout` and `WarningList`, L4 `MetricReadout`, L8 `ImageOverlay`; `system/frontend/src/labs/L2/curveStyle.ts` and `system/frontend/src/labs/L7/CaptionToGraph.tsx` import `VERDICT_STYLE`).
 - S10 (every lab imports `useLocale`; L1 and L8 import `ExportButtons` from `system/frontend/src/export/ExportButtons.tsx`).
 - S2 (`system/frontend/src/labs/api.ts` and `system/frontend/src/labs/mounts.tsx` request `/api/datasets`, `/api/datasets/{ds}/images`, `/api/datasets/{ds}/images/{image_id}`, `/api/models`, `/api/predictions/{ds}/{model}/{image_id}`, `/api/infer/{model}` and `/api/vlm/indvissgg`).
-- S15 (`system/frontend/src/labs/L5/tables.ts` imports `data/content/indvissgg_tables.json` through the `data/` link, whose CI copy is `fixtures/data`).
+- S15 (`system/frontend/src/labs/L5/tables.ts` imports `data_link/content/indvissgg_tables.json` through the `data_link/` link, whose CI copy is `fixtures/data`).
 
 ## 4. Current rules
 

@@ -17,7 +17,7 @@ if (!existsSync(DIST)) {
 }
 const { evaluate } = await import(DIST.href);
 
-const cases = JSON.parse(readFileSync('../data/golden/vectors.json', 'utf-8')).cases;
+const cases = JSON.parse(readFileSync('../data_link/golden/vectors.json', 'utf-8')).cases;
 // The authoritative side has to run on the project's interpreter (py12), not on whatever the
 // shell's PATH resolves: a parity claim is about one pair of engines, and naming neither of them
 // would leave the pair undefined.

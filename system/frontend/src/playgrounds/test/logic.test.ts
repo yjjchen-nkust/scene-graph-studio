@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { SceneGraph } from 'sgg-metrics';
 import { applyConstraint, applyPairing, boxIou, classify, encodeCounts, evaluate, rank, toTriplets } from 'sgg-metrics';
-import golden from '../../../../../data/content/playground_golden.json';
+import golden from '../../../../../data_link/content/playground_golden.json';
 import { FRAMES, SLICE_CLASS_COUNT, frameById } from '../slice';
 import { RELEASES, type Release, type Split } from '../splits';
 import { E1_DEFECTS, E1_FRAME, E1_RELATIONSHIP } from '../E1/setup';

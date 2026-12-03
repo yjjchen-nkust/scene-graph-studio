@@ -12,7 +12,7 @@ S7 is the course's reference pages: the field map at `/map`, which lays the pape
 | `system/tools/gen_papers.py` | Driverless scaffold kept as a record of how the corpus's rows were shaped; writes nothing (D79) |
 | `system/tools/test/papers.test.mjs` | Tests of the paper corpus |
 | `system/tools/test/leaderboards.test.mjs` | Tests of the leaderboards |
-| `data/content/papers.json` | The paper corpus (NAS) |
+| `data_link/content/papers.json` | The paper corpus (NAS) |
 
 ## 3. Interfaces
 
@@ -20,17 +20,17 @@ S7 is the course's reference pages: the field map at `/map`, which lays the pape
 
 - `FieldMap` (`/map`, with `KnowledgeIndex` as its `?view=kp`) and `Leaderboards` (`/leaderboards`), in `system/frontend/src/pages/`, which S10's `frontend/src/routes.tsx` imports and mounts.
 - `PAPERS`, `byKey` and the card types in `pages/papers.ts`, `BOARDS` in `pages/boards.ts`, and `PaperCard`; S9's test `components/test/MetricReadout.test.tsx` imports `PAPERS`, `BOARDS`, `PaperCard` and `Leaderboards`.
-- The paper corpus `data/content/papers.json`, whose card keys S6's `content_lint.mjs` reads to resolve every module claim's `source`.
+- The paper corpus `data_link/content/papers.json`, whose card keys S6's `content_lint.mjs` reads to resolve every module claim's `source`.
 
 **Consumes:**
 
 - S1 (`pages/papers.ts` and `pages/boards.ts` import the types `ReportedProtocol` and `ReportedConstraint` from `sgg-metrics`).
-- S6 (`pages/knowledge.ts` and `pages/KnowledgeIndex.tsx` import `getMeta` from `content/registry`; `knowledge.ts` imports `data/content/kp.json` and `assignment.json`).
+- S6 (`pages/knowledge.ts` and `pages/KnowledgeIndex.tsx` import `getMeta` from `content/registry`; `knowledge.ts` imports `data_link/content/kp.json` and `assignment.json`).
 - S9 (`pages/Leaderboards.tsx` and `pages/PaperCard.tsx` import `MetricReadout`).
 - S10 (every page imports `useLocale` from `i18n/useLocale`).
 - S11 (`pages/FieldMap.tsx` and `pages/KnowledgeIndex.tsx` import `useLabParams` from `labs/useLabParams`).
 - S12 (`pages/test/KnowledgeIndex.test.tsx` imports `PLAYGROUND_IDS` from `playgrounds/mounts`, in a test only).
-- S15 (`pages/papers.ts` and `pages/boards.ts` import `papers.json` and `leaderboards.json` through the `data/` link, and `papers.test.mjs` and `leaderboards.test.mjs` read them from `../data/content/`; the CI copy is `fixtures/data`).
+- S15 (`pages/papers.ts` and `pages/boards.ts` import `papers.json` and `leaderboards.json` through the `data_link/` link, and `papers.test.mjs` and `leaderboards.test.mjs` read them from `../data_link/content/`; the CI copy is `fixtures/data`).
 
 ## 4. Current rules
 
@@ -38,7 +38,7 @@ S7 is the course's reference pages: the field map at `/map`, which lays the pape
 2. `/map?view=kp` is a second view of the same route: the 93 knowledge points under the twelve clusters of `kp.json`, with a cluster filter and a search over the id and both titles, each in the URL. The papers stay the default view, and the paper filters survive a round trip through the other view. [D101] [contracts §2.2]
 3. Every knowledge point links to the module that owns it, read from `assignment.json` and not from the modules' `knowledge_points`, and a point with a playground also links to the lecture step that mounts it, the first part when the playground is split. [D101] [`system/frontend/src/pages/knowledge.ts`]
 4. A typed field over a value in the URL keeps its own text while it has focus and writes the URL beside it, writing nothing while an input method composes; an emptied year field means no bound. [D122] [`system/frontend/src/pages/useFieldDraft.ts`]
-5. The paper corpus, `data/content/papers.json`, holds 60 cards, where D-21 and PRD §6.3 give 35. The author closed the count at 60 on 2026-09-26, and why the method cards number 56 is not recorded. [D-21] [D92] [PRD §6.3]
+5. The paper corpus, `data_link/content/papers.json`, holds 60 cards, where D-21 and PRD §6.3 give 35. The author closed the count at 60 on 2026-09-26, and why the method cards number 56 is not recorded. [D-21] [D92] [PRD §6.3]
 6. The cards sit on nine branches, the eight method lineages and `foundations`, which holds the four dataset cards, Visual Genome, GQA, Haystack and IndoorVG. D33 records this departure from the eight branches of contracts §3.2. [D33] [contracts §3.2] [`system/frontend/src/pages/papers.ts`]
 7. Every card's key has the form method-year, and every card carries a DOI or an arXiv identifier, a branch, a year, a venue and its core idea in both languages; `title` and `authors`, which contracts §3.2 names, are absent rather than guessed. [D33] [`system/tools/test/papers.test.mjs`]
 8. A card that names a predecessor states in both languages the defect it fixes, every predecessor is a card, and no chain of predecessors cycles. [PRD §6.3] [`system/tools/test/papers.test.mjs`]

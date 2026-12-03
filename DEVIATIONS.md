@@ -5875,3 +5875,31 @@ test in `system/frontend/src/content/test/registry.test.tsx` holds that `start.p
 WekaExt and calls the resolver with `-Python`, and that `CLAUDE.md` states one order for every front door.
 
 **Verification.** VERIFICATION §38: `start.ps1 -SkipInstall` on spare ports, and the gate.
+
+## D133 — the data link moves with its NAS folder and is renamed `data_link`
+
+**Plan:** none. **Decisions:** none new; the author's instruction of 2026-12-04, "rename all". Branch
+`data-link-rename`, from `main` at `12ac722`.
+
+**Problem.** On 2026-12-04 `devdata pull` failed twice over. First, `dataset root 'raw' unreachable`: the folder
+D125 named, `raw:WekaExt/scene-graph-studio`, was gone, because `WekaExt/` no longer stood under the `raw` root,
+and the dataset stood at `raw:scene-graph-studio`, its folder dated 2026-11-17. No record of this repository moved
+it. Second, once `data.toml` named the new source, devdata reported `link-name` and refused the link: the installed
+devdata requires a directory link's name to end in `_link`, "because a delete or a copy through a link can reach
+its target".
+
+**Resolution.** `data.toml` declares the entry `data_link`, with `path = "data_link"` and
+`source = "raw:scene-graph-studio"`, and every reader names `data_link/`: the backend's `DATA_DIR` default, the
+Node tools' `DATA_DIR`, `system/data.dir.ts`, the fixture tool, the offline check, the frontend's imports and
+globs, the end-to-end tests, `start.ps1`, `fetch-data.ps1`, `Connect-DataDirectory.ps1`, the workflow's
+`ln -s fixtures/data ../data_link`, the Dockerfile's copy of the fixture, and the current rules of `CLAUDE.md`,
+`README.md` and the subsystem pages. `.gitignore` ignores `/data_link/` and keeps `/data/`, so a checkout that still
+holds the link under its former name commits none of it. Three kinds of text keep `data/`: the records
+(`DEVIATIONS.md`, `docs/VERIFICATION.md`, `docs/HISTORY.md`, the plans and specs, and the history tables of the
+subsystem pages, which quote deviation titles); the files of the data itself and of `fixtures/data`, which the
+fixture test holds equal byte for byte; and the notes `system/backend/scripts/build_mini_isg.py` writes into two
+artefacts, which a backend test holds equal to their stored copies. `fixtures/data` keeps its name: it is a tracked
+directory, not a link. `system/tools/docs_index.mjs` exempts both `data/` and `data_link/` paths from its existence
+check, since the records cite the former.
+
+**Verification.** VERIFICATION §40.

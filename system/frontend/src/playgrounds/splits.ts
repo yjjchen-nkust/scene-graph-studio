@@ -1,4 +1,4 @@
-import raw from '../../../../data/content/vg150_splits.json';
+import raw from '../../../../data_link/content/vg150_splits.json';
 
 /**
  * X1's figures: the one place they come from.

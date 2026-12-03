@@ -1,6 +1,6 @@
 // Vite resolves these at build time and emits them as assets on this origin, so a playground
 // draws a photograph with no backend running. F1 and F3 draw the same six.
-const IMAGES = import.meta.glob('../../../../data/slices/placeholder/images/*.png', {
+const IMAGES = import.meta.glob('../../../../data_link/slices/placeholder/images/*.png', {
   eager: true,
   query: '?url',
   import: 'default',

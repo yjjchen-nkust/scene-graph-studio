@@ -1,5 +1,5 @@
 import type { ReportedConstraint, ReportedProtocol } from 'sgg-metrics';
-import raw from '../../../../data/content/leaderboards.json';
+import raw from '../../../../data_link/content/leaderboards.json';
 
 export interface LeaderboardRow {
   paper_key: string;

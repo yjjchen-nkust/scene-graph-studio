@@ -29,7 +29,7 @@ function triplets(graph: SceneGraph) {
  *
  * Three things the page refuses to do:
  *
- * * **It does not call the reference set ground truth.** `data/slices/mini-isg/annotations.json`
+ * * **It does not call the reference set ground truth.** `data_link/slices/mini-isg/annotations.json`
  *   is one annotator's reading of forty frames, made in one session, and its own provenance note
  *   says so. Presenting it as the answer would teach a student to distrust their own eyes in the
  *   one exercise whose whole purpose is to train them.

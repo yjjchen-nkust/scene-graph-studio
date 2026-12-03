@@ -86,19 +86,19 @@ function corpus({
     writeFileSync(join(root, p), text, 'utf-8');
   };
 
-  write('data/golden/vectors.json', JSON.stringify({ $schema_version: 1, cases: [] }));
+  write('data_link/golden/vectors.json', JSON.stringify({ $schema_version: 1, cases: [] }));
   // Six columns, which is what the parser counts; the two gates are the last two.
   write(
-    'data/LICENCES.md',
+    'data_link/LICENCES.md',
     '| Dataset | Licence | URL | Checked | annotations_commit | bundle_distribute |\n' +
       '|---|---|---|---|---|---|\n' +
       '| placeholder | generated here | - | 2026-09-20 | YES | YES |\n',
   );
-  write('data/content/kp.json', JSON.stringify([{ id: 'F1' }, { id: 'F2' }, { id: 'Z9' }]));
-  write('data/content/assignment.json', JSON.stringify({ modules: assignment }));
-  write('data/content/papers.json', JSON.stringify([]));
-  if (splits !== null) write('data/content/vg150_splits.json', JSON.stringify(splits));
-  write('data/content/playground_golden.json', JSON.stringify(golden ?? {
+  write('data_link/content/kp.json', JSON.stringify([{ id: 'F1' }, { id: 'F2' }, { id: 'Z9' }]));
+  write('data_link/content/assignment.json', JSON.stringify({ modules: assignment }));
+  write('data_link/content/papers.json', JSON.stringify([]));
+  if (splits !== null) write('data_link/content/vg150_splits.json', JSON.stringify(splits));
+  write('data_link/content/playground_golden.json', JSON.stringify(golden ?? {
     cases: [{
       id: 'pg-1', kp: 'F1', image_id: 'x', knobs: { a: 1 }, expect: { b: 2 },
       why: 'A sentence long enough to clear the forty character floor this rule imposes.',
@@ -117,7 +117,7 @@ function corpus({
       `export const DEMO_PARTS: Record<string, number> = {\n${demos.parts}};\n\n` +
       `export const DEMO_ARTEFACTS: Record<string, string> = {\n${demos.artefacts}};\n`);
   for (const [path, data] of Object.entries(demoData)) {
-    write(`data/${path}`, typeof data === 'string' ? data : JSON.stringify(data));
+    write(`data_link/${path}`, typeof data === 'string' ? data : JSON.stringify(data));
   }
 
   const m00 = {
@@ -266,16 +266,16 @@ describe('content_lint demo rules', () => {
 
   it('refuses a demo whose artefact is missing or carries no provenance', () => {
     const missing = lint(corpus({ ...DT, demoData: {} }));
-    expect(missing.out).toContain("demo 'DT': its artefact data/demos/m0/traditional.json does not exist");
+    expect(missing.out).toContain("demo 'DT': its artefact data_link/demos/m0/traditional.json does not exist");
     const bare = lint(corpus({ ...DT, demoData: { 'demos/m0/traditional.json': { rows: [] } } }));
-    expect(bare.out).toContain("demo 'DT': its artefact data/demos/m0/traditional.json carries no provenance object");
+    expect(bare.out).toContain("demo 'DT': its artefact data_link/demos/m0/traditional.json carries no provenance object");
     const broken = lint(corpus({ ...DT, demoData: { 'demos/m0/traditional.json': '{not json' } }));
-    expect(broken.out).toContain("demo 'DT': its artefact data/demos/m0/traditional.json is not JSON");
+    expect(broken.out).toContain("demo 'DT': its artefact data_link/demos/m0/traditional.json is not JSON");
     const unlisted = lint(corpus({ ...DT, demos: { ...DT.demos, artefacts: '' } }));
     expect(unlisted.out).toContain("demo 'DT': DEMO_ARTEFACTS names no artefact for it");
   });
 
-  it('refuses a demo whose artefact lies outside data/demos/', () => {
+  it('refuses a demo whose artefact lies outside data_link/demos/', () => {
     // The file exists and carries a provenance, so only the location check can refuse it. The
     // backslash form leaves demos/ on Windows, where existsSync reads `\` as a separator.
     for (const path of [
@@ -286,7 +286,7 @@ describe('content_lint demo rules', () => {
         demos: { ...DT.demos, artefacts: `  DT: '${path}',\n` },
         demoData: { [path]: { provenance: {} } },
       }));
-      expect(r.out, path).toContain(`demo 'DT': its artefact '${path}' does not lie under demos/ (relative to data/) (rule 4)`);
+      expect(r.out, path).toContain(`demo 'DT': its artefact '${path}' does not lie under demos/ (relative to data_link/) (rule 4)`);
     }
   });
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const papers = JSON.parse(readFileSync('../data/content/papers.json', 'utf-8'));
+const papers = JSON.parse(readFileSync('../data_link/content/papers.json', 'utf-8'));
 const method = (key) => key.replace(/-\d{4}$/, '');
 const keys = new Set(papers.map((p) => p.key));
 const methods = new Set(papers.map((p) => method(p.key)));

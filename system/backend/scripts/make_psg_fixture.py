@@ -1,6 +1,6 @@
 """Build backend/tests/fixtures/psg/, the PSG adapter's CI fixture.
 
-Synthetic for the same reason as the COCO-parquet fixture: `data/LICENCES.md` clears PSG for
+Synthetic for the same reason as the COCO-parquet fixture: `data_link/LICENCES.md` clears PSG for
 annotations and shuts the gate on images, and PSG's images are COCO photographs that OpenPSG's
 MIT licence does not reach. A fixture carved out of the real corpus would be the redistribution
 that gate forbids.

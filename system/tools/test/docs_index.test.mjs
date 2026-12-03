@@ -90,12 +90,12 @@ describe('docs_index', () => {
     expect(run('R6', t)).toEqual(['S01-x.md: system/missing.ts does not exist']);
   });
 
-  it('R6 strips decorations and exempts data/ and globs', () => {
+  it('R6 strips decorations and exempts data_link/ and globs', () => {
     const t = withCites(
-      '`system/a.ts:12` `system/a.ts:3-9` `system/` `system/*.ts` `data/` `data/x.json`',
+      '`system/a.ts:12` `system/a.ts:3-9` `system/` `system/*.ts` `data_link/` `data_link/x.json`',
     );
-    // A fresh clone has no data/, so the bare token must be exempt, not found.
-    t.exists = (p) => p !== 'data' && base().exists(p);
+    // A fresh clone has no data_link/, so the bare token must be exempt, not found.
+    t.exists = (p) => p !== 'data_link' && base().exists(p);
     expect(run('R6', t)).toEqual([]);
   });
 

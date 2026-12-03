@@ -6,7 +6,7 @@
     This does NOT download a corpus, and no script in this repository does. D-08 was revised on
     2026-09-15 to strike the corpus fetcher: "a script whose only user has already done the work
     by hand is a liability." The author downloads Visual Genome, PSG and the rest by hand, once,
-    into SGS_CORPUS_ROOT (default data/_raw/, git-ignored). What this script does is everything
+    into SGS_CORPUS_ROOT (default data_link/_raw/, git-ignored). What this script does is everything
     around that:
 
       -Status   what each dataset's licence gates say, whether a slice is cut, whether its
@@ -17,7 +17,7 @@
       -Verify   run backend/scripts/verify_bundle.py over unpacked slice images.
       -Unpack   unpack a slice bundle zip received out of band, then verify it.
 
-    The two routes exist because two licence questions are not one (D-08, data/LICENCES.md):
+    The two routes exist because two licence questions are not one (D-08, data_link/LICENCES.md):
 
       bundle_distribute = YES -> the author bundles the images and hands the class one zip.
       bundle_distribute = NO  -> each machine fetches each image from the source. That is not
@@ -38,7 +38,7 @@
     Check unpacked images against their slices' manifests.
 
 .PARAMETER Unpack
-    Path to a slice bundle zip to unpack into data/slices/, then verify.
+    Path to a slice bundle zip to unpack into data_link/slices/, then verify.
 
 .PARAMETER Dataset
     Which dataset to act on. Omit with -Fetch to act on every cut slice that needs it.
@@ -76,8 +76,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-# The machinery lives under system/; data/ and docs/ stayed at the track root.
-# $track is where data/ is, $system is where package.json and the backend are.
+# The machinery lives under system/; data_link/ and docs/ stayed at the track root.
+# $track is where data_link/ is, $system is where package.json and the backend are.
 $track  = $PSScriptRoot
 $system = Join-Path $PSScriptRoot 'system'
 Set-Location -LiteralPath $track
@@ -98,7 +98,7 @@ if (-not $Python) {
     exit 1
 }
 
-# data/ is a link to the NAS (D110); everything below reads and writes through it.
+# data_link/ is a link to the NAS (D110); everything below reads and writes through it.
 . (Join-Path $system 'tools/Connect-DataDirectory.ps1')
 $dataProblem = Connect-DataDirectory -Track $track
 if ($dataProblem) {
@@ -107,9 +107,9 @@ if ($dataProblem) {
 }
 
 # Where the author's hand-downloaded corpora live. Never a committed path.
-$corpusRoot = if ($env:SGS_CORPUS_ROOT) { $env:SGS_CORPUS_ROOT } else { 'data/_raw' }
+$corpusRoot = if ($env:SGS_CORPUS_ROOT) { $env:SGS_CORPUS_ROOT } else { 'data_link/_raw' }
 
-# Only sources whose own licence statement has been read and recorded in data/LICENCES.md
+# Only sources whose own licence statement has been read and recorded in data_link/LICENCES.md
 # appear here. An unverified URL is worse than none, so the rest say so plainly.
 $sources = @{
     'vg150-sgb' = 'https://huggingface.co/datasets/maelic/VG150-coco-format'
@@ -121,9 +121,9 @@ $sources = @{
 }
 
 function Read-Gates {
-    <# data/LICENCES.md is the source of truth, parsed the same way app/datasets/licences.py
+    <# data_link/LICENCES.md is the source of truth, parsed the same way app/datasets/licences.py
        parses it: a six-cell row, and anything that is not an explicit YES is closed. #>
-    $path = 'data/LICENCES.md'
+    $path = 'data_link/LICENCES.md'
     $gates = @{}
     if (-not (Test-Path $path)) { return $gates }
     foreach ($line in Get-Content $path) {
@@ -146,7 +146,7 @@ function Read-Gates {
 function Show-Status {
     $gates = Read-Gates
     if ($gates.Count -eq 0) {
-        Write-Bad 'data/LICENCES.md is missing or unreadable. Nothing can be cut until it exists.'
+        Write-Bad 'data_link/LICENCES.md is missing or unreadable. Nothing can be cut until it exists.'
         return
     }
 
@@ -163,12 +163,12 @@ function Show-Status {
 
     foreach ($ds in @('placeholder', 'vrd', 'vg150-sgb', 'psg', 'indoorvg', 'haystack', 'mini-isg')) {
         $g = $gates[$ds]
-        $dir = "data/slices/$ds"
+        $dir = "data_link/slices/$ds"
         $cut = Test-Path "$dir/annotations.json"
         $imgs = @(Get-ChildItem "$dir/images" -File -ErrorAction SilentlyContinue).Count
 
         $label = $ds.PadRight(12)
-        if (-not $g) { Write-Bad "$label no row in data/LICENCES.md"; continue }
+        if (-not $g) { Write-Bad "$label no row in data_link/LICENCES.md"; continue }
 
         if ($ds -eq 'placeholder') {
             if ($cut) { Write-Ok "$label generated locally, $imgs image(s) - every lab runs on this" }
@@ -215,7 +215,7 @@ function Show-Status {
 function Invoke-Fetch {
     $gates = Read-Gates
     $targets = if ($Dataset) { @($Dataset) } else {
-        @(Get-ChildItem 'data/slices' -Directory -ErrorAction SilentlyContinue |
+        @(Get-ChildItem 'data_link/slices' -Directory -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -ne 'placeholder' -and (Test-Path (Join-Path $_.FullName 'MANIFEST.json')) } |
             ForEach-Object { $_.Name })
     }
@@ -252,10 +252,10 @@ function Invoke-Unpack {
         return 1
     }
     Write-Host ''
-    Write-Host "  unpacking $Zip into data/slices/" -ForegroundColor Cyan
+    Write-Host "  unpacking $Zip into data_link/slices/" -ForegroundColor Cyan
     # -Force so re-unpacking a corrected bundle is not a puzzle; verify_bundle.py is the check
     # that matters, and it runs next.
-    Expand-Archive -LiteralPath $Zip -DestinationPath 'data/slices' -Force
+    Expand-Archive -LiteralPath $Zip -DestinationPath 'data_link/slices' -Force
     Write-Ok 'unpacked'
     return (Invoke-Verify)
 }

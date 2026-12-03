@@ -1,6 +1,6 @@
 """Fetch slice images by identifier, for datasets that may not be redistributed.
 
-The second of the two distribution paths (see data/LICENCES.md). `bundle_slices.py` handles
+The second of the two distribution paths (see data_link/LICENCES.md). `bundle_slices.py` handles
 datasets whose licence permits handing images to a class; this handles the rest, by downloading
 each image from the source onto the machine of the person who will look at it. That is not
 redistribution -- the source publishes the file, and nothing passes through a third party.

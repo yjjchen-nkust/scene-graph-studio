@@ -25,13 +25,13 @@ track moved from the `course-lab` teaching repository into WekaExt). Its remotes
 WekaExt's subtree-add commit, so `git blame` stops there and the `course-lab` commits D-22 names do
 not resolve (D126). The course is hosted: the frontend on GitHub Pages and the backend on Render,
 which serves `fixtures/data` without `torch`, so live inference reports unavailable (D127). Every
-departure from plan is logged in `DEVIATIONS.md`: 132 deviations, D1 to D132.
+departure from plan is logged in `DEVIATIONS.md`: 133 deviations, D1 to D133.
 
 ## Layout and commands
 
 **All machinery lives under `system/`** — the npm workspace root, `backend/`, `frontend/`,
-`packages/sgg-metrics/`, `tools/`, `web/`. `data/`, `docs/`, `start.ps1` and `fetch-data.ps1`
-stayed at the track root; `data/` is the devdata link to the NAS, a real directory filled from
+`packages/sgg-metrics/`, `tools/`, `web/`. `data_link/`, `docs/`, `start.ps1` and `fetch-data.ps1`
+stayed at the track root; `data_link/` is the devdata link to the NAS, a real directory filled from
 Google Drive, or on the CI runner a link to `fixtures/data` (D110, D125, D126, D128), as
 `docs/subsystems/S15-data-infrastructure.md` states. **Every `npm` command runs from `system/`.**
 
@@ -57,7 +57,7 @@ cd scene-graph-studio\system ; npm run ci
 ## Traps
 
 - **Two numbering schemes coexist and collide.** `D-01…D-24` are binding decisions in
-  `docs/superpowers/specs/…-decisions.md`. `D1…D132` are deviations in `DEVIATIONS.md`. **`D-22`
+  `docs/superpowers/specs/…-decisions.md`. `D1…D133` are deviations in `DEVIATIONS.md`. **`D-22`
   and `D22` are different documents about different things.**
 - **The knowledge map's `pg.js evaluate()` is a teaching toy over fifteen hard-coded rows and must
   never be promoted to the evaluation engine** (D-14, which D-23's release of the freeze leaves
@@ -85,40 +85,40 @@ cd scene-graph-studio\system ; npm run ci
   `core.autocrlf=true` checks a file out as CRLF while every generator here writes LF, which
   either fails a byte-equality step or — worse, because it is silent — leaves `git status`
   dirty after every green gate with `git diff` showing nothing (**D89**). Adding a generator
-  that writes into a tracked path means adding its path there too. Nothing under `data/` is
+  that writes into a tracked path means adding its path there too. Nothing under `data_link/` is
   tracked since D109, so the six `data/` rules of D89 and D91 are gone; the Python generators
   still write LF (`newline=""`).
-- **`data/` takes one of three recorded forms, and git tracks no data but the CI fixture
+- **`data_link/` takes one of three recorded forms, and git tracks no data but the CI fixture
   `fixtures/data`**: the devdata link to the NAS, which `devdata pull`, `start.ps1` or
   `fetch-data.ps1` makes (D110, D125); a real directory that `npm run data:fetch` fills from
   Google Drive, with the `core` bundle by default (D128); or, on the CI runner, a link to the
-  fixture (D126); a fresh clone has no `data/` until one of them makes it. See
+  fixture (D126); a fresh clone has no `data_link/` until one of them makes it. See
   `docs/subsystems/S15-data-infrastructure.md` §6, and its §8 for the form observed in the
   author's checkout on 2026-10-08.
-- **Where `data/` is the devdata link to the NAS, it is one copy, shared by every branch and
+- **Where `data_link/` is the devdata link to the NAS, it is one copy, shared by every branch and
   every checkout linked to it.** A branch that changes
-  `data/` changes it for every branch at once: merge it promptly, and do not run another branch's
+  `data_link/` changes it for every branch at once: merge it promptly, and do not run another branch's
   gate or harvest in between. M5's playgrounds were the first such branch: until they merge, `main`
   fails `npm run ci` against the NAS, and running `main`'s harvest writes M5's old text back into
-  `data/content/`; a revert after the merge needs a hand edit of `playground_golden.json` on the
+  `data_link/content/`; a revert after the merge needs a hand edit of `playground_golden.json` on the
   NAS and a fresh harvest (D111).
   The M0 demos branch is the second: its rekey of `fig2-pipeline.json` and `fig2-corrections.json` (D115) leaves
   `main` failing two backend tests and L5's Figure 2 replay against the NAS until it merges, and a revert needs the
   old `step2_prompt` text and `rekey_step2_transcripts.py` run against it; the pre-rekey files are in
-  `data/vlm/transcripts-pre-D115/`.
+  `data_link/vlm/transcripts-pre-D115/`.
   D-V's recording again is the third (D124): until it merges, `main` fails its gate against the NAS, which
   holds the transcript recorded under `O_DEMO`; the files before it are `vlm/transcripts-pre-D124/m0-demo.json`
   and `demos/m0/pre-D124/indvissgg.json`.
-  The CI runner, which links `fixtures/data` (D126), and a checkout whose `data/` was filled from
+  The CI runner, which links `fixtures/data` (D126), and a checkout whose `data_link/` was filled from
   Google Drive (D128) each hold a copy of their own.
-- **Never `rm -rf data/` in Git Bash.** With the trailing slash it deletes the files on the NAS
+- **Never `rm -rf data_link/` in Git Bash.** With the trailing slash it deletes the files on the NAS
   through the link (measured on a scratch junction, D110), and the NAS copy is the only complete
   copy: D128's Google Drive bundles leave out `_raw/` but for `all_rgb_videos.zip`, every PDF,
   and the images of each slice whose `bundle_distribute` is not YES.
-  `rm -rf data`, `git clean -fdX` and PowerShell `Remove-Item -Recurse` remove the link alone.
+  `rm -rf data_link`, `git clean -fdX` and PowerShell `Remove-Item -Recurse` remove the link alone.
 - **The design document's ARM64/Snapdragon hardware table describes a different machine** and is
   marked superseded in place. See `docs/subsystems/S14-checks-and-instruments.md` §6.
-- **A playground reads `data/` from outside vitest's root, so the frontend project of
+- **A playground reads `data_link/` from outside vitest's root, so the frontend project of
   `system/vitest.config.ts` widens `server.fs.allow`, a list that replaces Vite's defaults rather
   than adding to them; removing it fails six suites at collection, at step 4 of the gate, with an
   error that names neither the configuration nor the cause.** See
@@ -139,7 +139,7 @@ cd scene-graph-studio\system ; npm run ci
 `.github/workflows/ci-cd.yml` runs on every push to `main`, every pull request and
 `workflow_dispatch`, with no path filter (D126). Its `ci` job runs from `system/` on `ubuntu-latest`
 with Node 22.12, Python 3.12 and `SGS_PYTHON: python`: it installs `backend/requirements.txt`,
-links the fixture with `ln -s fixtures/data ../data`, and runs `npm ci` and `npm run ci`; it installs
+links the fixture with `ln -s fixtures/data ../data_link`, and runs `npm ci` and `npm run ci`; it installs
 no remotex and reads no `REMOTEX_READ_TOKEN`. After `ci` passes, and only from `main`, `pages-build`
 and `pages-deploy` publish the frontend to GitHub Pages; the backend runs on Render from
 `render.yaml` as `scene-graph-studio-api`, serving `fixtures/data` with no `torch` (D-24, D127).

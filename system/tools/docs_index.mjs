@@ -38,7 +38,7 @@ export const HEADINGS = [
 
 export const EXEMPT = ['docs/', 'CLAUDE.md', 'README.md', 'DEVIATIONS.md'];
 
-const PATH_ROOTS = ['system/', 'fixtures/', 'docs/', '.github/', '.claude/', 'data/'];
+const PATH_ROOTS = ['system/', 'fixtures/', 'docs/', '.github/', '.claude/', 'data/', 'data_link/'];
 
 /** @param {string} text @returns {string} the text with CRLF replaced by LF */
 export function normalise(text) {
@@ -179,7 +179,7 @@ function r6(tree) {
   const problems = [];
   for (const { file, text } of tree.pages) {
     for (const path of citations(text).paths) {
-      if (path === 'data' || path.startsWith('data/') || /[*…< ]/.test(path)) continue;
+      if (['data', 'data_link'].includes(path) || /^data(_link)?\//.test(path) || /[*…< ]/.test(path)) continue;
       if (!tree.exists(path)) problems.push(`${file}: ${path} does not exist`);
     }
   }

@@ -1,6 +1,6 @@
 """The model registry, and the provenance audit trail of D-07.
 
-Two of these tests would be vacuous today if they only walked `data/predictions/`, which plan 03
+Two of these tests would be vacuous today if they only walked `data_link/predictions/`, which plan 03
 Task 4 has not yet filled. The audit rule is therefore written as a function, exercised against
 fixtures that violate it, and then run over the real tree -- so the rule is known to work before
 there is anything for it to work on. D19, D22 and D24 are all this same trap.
@@ -150,7 +150,7 @@ def test_predictions_404_when_nothing_is_committed_for_that_triple():
 
 
 @pytest.mark.parametrize("path", [
-    # `..` as a segment reaches `data/content/playground_golden.json`, which exists.
+    # `..` as a segment reaches `data_link/content/playground_golden.json`, which exists.
     "/api/predictions/%2E%2E/content/playground_golden",
     # Windows reads `\` as a separator, and the router's `[^/]+` lets it through.
     "/api/predictions/x/y/..%5C..%5C..%5Ccontent%5Cplayground_golden",

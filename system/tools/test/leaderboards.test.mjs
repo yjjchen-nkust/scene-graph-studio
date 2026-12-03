@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const boards = JSON.parse(readFileSync('../data/content/leaderboards.json', 'utf-8'));
-const papers = JSON.parse(readFileSync('../data/content/papers.json', 'utf-8'));
+const boards = JSON.parse(readFileSync('../data_link/content/leaderboards.json', 'utf-8'));
+const papers = JSON.parse(readFileSync('../data_link/content/papers.json', 'utf-8'));
 const byKey = new Map(papers.map((p) => [p.key, p]));
 
 /** The three axes PRD 6.4 requires a board to name before it shows anyone a number. */

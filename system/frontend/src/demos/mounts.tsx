@@ -24,7 +24,7 @@ export const DEMO_PARTS: Record<string, number> = {
   DV: 5,
 };
 
-/** The recorded artefact each demo replays, relative to `data/`; the lint requires its provenance. */
+/** The recorded artefact each demo replays, relative to `data_link/`; the lint requires its provenance. */
 export const DEMO_ARTEFACTS: Record<string, string> = {
   DT: 'demos/m0/traditional.json',
   DV: 'demos/m0/indvissgg.json',

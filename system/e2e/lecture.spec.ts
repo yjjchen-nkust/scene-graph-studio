@@ -235,9 +235,9 @@ test('the stepper carries DT.frame across D-T\'s parts and not into D-V', async 
   await expect(page.getByTestId('demo-tick-m0-demo-096')).toHaveAttribute('aria-pressed', 'false');
 });
 
-/** One of M0's two recorded artefacts, read as the build reads it, from `data/demos/m0/`. */
+/** One of M0's two recorded artefacts, read as the build reads it, from `data_link/demos/m0/`. */
 function recording<T>(name: string): T {
-  return JSON.parse(readFileSync(new URL(`../../data/demos/m0/${name}`, import.meta.url), 'utf-8')) as T;
+  return JSON.parse(readFileSync(new URL(`../../data_link/demos/m0/${name}`, import.meta.url), 'utf-8')) as T;
 }
 
 test('a demo computes with no backend running', async ({ page }) => {

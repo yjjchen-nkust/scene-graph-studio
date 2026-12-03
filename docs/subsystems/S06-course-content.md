@@ -2,7 +2,7 @@
 
 ## 1. Purpose and boundary
 
-S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline that compiles and typesets them, the registry that turns each module into a step sequence, the harvest that carries the knowledge map's knowledge points, formulas and derivations into `data/content/`, and the content lint that holds the corpus to its schema. It also hosts the lint's other sections, whose rules belong to S1, S3, S12 and S13. It is not the shells that present the steps (S10), not the playgrounds and demonstrations a step mounts (S12, S13), and not the knowledge-map page the harvest reads (S8).
+S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline that compiles and typesets them, the registry that turns each module into a step sequence, the harvest that carries the knowledge map's knowledge points, formulas and derivations into `data_link/content/`, and the content lint that holds the corpus to its schema. It also hosts the lint's other sections, whose rules belong to S1, S3, S12 and S13. It is not the shells that present the steps (S10), not the playgrounds and demonstrations a step mounts (S12, S13), and not the knowledge-map page the harvest reads (S8).
 
 ## 2. Code and data
 
@@ -17,7 +17,7 @@ S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline th
 | `system/tools/test/harvest.test.mjs` | Tests of the harvest |
 | `system/tools/test/kp_latex.test.mjs` | Tests of the LaTeX delimiter conversion |
 | `system/tools/test/content_lint.test.mjs` | Tests of the playground and demo lint rules and three module rules, run over fixture corpora |
-| `data/content/` | Harvested corpus and golden playground cases (NAS) |
+| `data_link/content/` | Harvested corpus and golden playground cases (NAS) |
 
 ## 3. Interfaces
 
@@ -25,7 +25,7 @@ S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline th
 
 - `getModule(id, locale)`, `getMeta(id, locale)`, `moduleIds()` and the `ModuleStep` type, in `system/frontend/src/content/registry.tsx`. S10 imports them (`frontend/src/routes.tsx`, `pages/Home.tsx`, `shells/lecture/LectureShell.tsx`, `shells/lecture/PresenterWindow.tsx`, `shells/study/StudyShell.tsx`), and S7 imports `getMeta` (`pages/knowledge.ts`, `pages/KnowledgeIndex.tsx`).
 - `mdxPlugin()` in `system/mdx.plugin.ts`, imported by S10's `frontend/vite.config.ts` and S14's `vitest.config.ts`.
-- The harvested corpus `data/content/kp.json`, `math.json` and `deriv.json`, and the assignment `data/content/assignment.json`; S7's `pages/knowledge.ts` imports `kp.json` and `assignment.json`.
+- The harvested corpus `data_link/content/kp.json`, `math.json` and `deriv.json`, and the assignment `data_link/content/assignment.json`; S7's `pages/knowledge.ts` imports `kp.json` and `assignment.json`.
 - `npm run harvest` and `npm run lint:content`, steps 1 and 8 of `npm run ci`, declared in S14's `system/package.json`.
 
 **Consumes:**
@@ -33,11 +33,11 @@ S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline th
 - S8 (`harvest.mjs` reads `web/knowledge-map/kp-data.js` and `pg.js`; `registry.test.tsx` reads `pg.js`, `index.html` and `FROZEN.md` of the map and `web/brief/index.html`).
 - S10 (`registry.tsx` imports the type `Locale` from `i18n/useLocale`; `math/Parts.tsx` imports `useLocale`).
 - S12 (`registry.tsx` imports `Playground`; `content_lint.mjs` reads `frontend/src/playgrounds/mounts.tsx`; `registry.test.tsx` imports `PLAYGROUND_MOUNTS` and `PLAYGROUND_PARTS`).
-- S13 (`registry.tsx` imports `Demo`; `content_lint.mjs` reads `frontend/src/demos/mounts.tsx` and each artefact `DEMO_ARTEFACTS` names under `data/demos/`; `registry.test.tsx` imports `demos/data` and `demos/logic`).
-- S7 (`content_lint.mjs` reads the `key` of every card in `data/content/papers.json`).
-- S1 (`content_lint.mjs` reads `data/golden/vectors.json`).
-- S3 (`content_lint.mjs` reads `data/LICENCES.md` and `data/slices/`).
-- S15 (`harvest.mjs` imports `DATA_DIR` and `requireDataDir` from `system/tools/data_dir.mjs`; `content_lint.mjs`, `kp_latex.mjs` and the tests read `data/` through the link, whose CI copy is `fixtures/data`).
+- S13 (`registry.tsx` imports `Demo`; `content_lint.mjs` reads `frontend/src/demos/mounts.tsx` and each artefact `DEMO_ARTEFACTS` names under `data_link/demos/`; `registry.test.tsx` imports `demos/data` and `demos/logic`).
+- S7 (`content_lint.mjs` reads the `key` of every card in `data_link/content/papers.json`).
+- S1 (`content_lint.mjs` reads `data_link/golden/vectors.json`).
+- S3 (`content_lint.mjs` reads `data_link/LICENCES.md` and `data_link/slices/`).
+- S15 (`harvest.mjs` imports `DATA_DIR` and `requireDataDir` from `system/tools/data_dir.mjs`; `content_lint.mjs`, `kp_latex.mjs` and the tests read `data_link/` through the link, whose CI copy is `fixtures/data`).
 
 ## 4. Current rules
 
@@ -61,15 +61,15 @@ S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline th
 18. Every claim in a module's frontmatter carries `source`, `source_table`, `constraint`, `protocol` and `verified`, and its `source` is the `key` of a card in `papers.json`. A claim may carry `verified: false`. [contracts §3.1] [D33] [D106] [`system/tools/content_lint.mjs`]
 19. A claim read from IndVisSGG carries `unstated` for its protocol and its constraint, since the paper names neither. [D34] [`system/frontend/src/content/m11.en.mdx`]
 20. Symbols are global: the lint refuses a `sym` glossed two ways anywhere in the corpus, and a module that quotes a paper spending a letter differently states the local meaning in prose at the point of use, while the symbol table keeps the course-wide gloss. The corpus holds 50 symbols. [contracts §3.1] [D30] [D111]
-21. Which module teaches a knowledge point is `data/content/assignment.json`, not a `module` field of `kp.json`, which the harvest rewrites; D29 records the departure from contracts §3.4. Each of the 93 points is assigned to exactly one of the fifteen modules, and the lint refuses a point assigned twice and an assigned point absent from `kp.json`. [D29] [contracts §3.4] [VERIFICATION §9] [`system/tools/content_lint.mjs`]
+21. Which module teaches a knowledge point is `data_link/content/assignment.json`, not a `module` field of `kp.json`, which the harvest rewrites; D29 records the departure from contracts §3.4. Each of the 93 points is assigned to exactly one of the fifteen modules, and the lint refuses a point assigned twice and an assigned point absent from `kp.json`. [D29] [contracts §3.4] [VERIFICATION §9] [`system/tools/content_lint.mjs`]
 22. A module's `knowledge_points` lists every point assigned to it and may list points it draws on, so the frontmatter does not name a point's owner; every listed point is in `kp.json`. [D101] [`system/tools/content_lint.mjs`]
 23. The lint reads a body as MDX compiles it: `{/* … */}` comments are removed before every body rule, an HTML comment, which MDX 3 does not compile, is refused, and a tag is read in any attribute order or quote, over several lines, with a literal in braces. [D122] [VERIFICATION §32]
 24. The content lint also holds the structure of the golden vectors (S1), the licence gates (S3), twelve playground rules over the steps, `playground_golden.json` and `vg150_splits.json` (S12), and five demo rules (S13); the comparison of a playground or demo step's component and part across the two locales belongs with them. [contracts §2.4] [`system/tools/content_lint.mjs`]
-25. The harvest reads `CLUSTERS` from `kp-data.js` and `MATH` and `DERIV` from `pg.js` as text, evaluates those three declarations alone in a `node:vm` context with no globals, and writes `kp.json`, `math.json` and `deriv.json` under `data/content/`; `pg.js evaluate()` is not harvested. [D-13] [D-14] [`system/tools/harvest.mjs`]
-26. The harvest refuses to write unless it reads 93 knowledge points in 12 clusters, 27 of them live, with every formula and derivation keyed to a point, and it writes only through the `data/` link, or `SGS_DATA_DIR`, stopping when that is absent. [D125] [`system/tools/harvest.mjs`]
+25. The harvest reads `CLUSTERS` from `kp-data.js` and `MATH` and `DERIV` from `pg.js` as text, evaluates those three declarations alone in a `node:vm` context with no globals, and writes `kp.json`, `math.json` and `deriv.json` under `data_link/content/`; `pg.js evaluate()` is not harvested. [D-13] [D-14] [`system/tools/harvest.mjs`]
+26. The harvest refuses to write unless it reads 93 knowledge points in 12 clusters, 27 of them live, with every formula and derivation keyed to a point, and it writes only through the `data_link/` link, or `SGS_DATA_DIR`, stopping when that is absent. [D125] [`system/tools/harvest.mjs`]
 27. The harvest gives 26 formulas and 23 derivations, which `harvest.test.mjs` asserts, and each point's record carries its own formula and derivation. [D98] [D106] [D111] [`system/tools/test/harvest.test.mjs`]
 28. `npm run harvest` is step 1 of `npm run ci`, so every gate run rewrites the three files from the page. [D29] [`system/package.json`]
-29. The frontend imports `data/content/` at build time; no `/api/content` route exists or is to be built, and contracts §1.10 is superseded. [D72] [contracts §1.10]
+29. The frontend imports `data_link/content/` at build time; no `/api/content` route exists or is to be built, and contracts §1.10 is superseded. [D72] [contracts §1.10]
 30. Chinese text is formal written Chinese: titles are noun phrases, no sentence addresses the reader in the second person, technical terms stay in English inside Chinese prose, and the punctuation is Chinese. [`2026-09-15-02-graph-labs-and-content.md`] [PRD §6.1]
 31. M11 is transcribed from `2026-09-16-indvissgg-reading.md`, a primary-source reading of the anchor paper with every figure quoted against its named table. [`2026-09-15-02-graph-labs-and-content.md`] [`2026-09-16-indvissgg-reading.md`]
 32. The course teaches the recall ordering of SGDet, SGCls and PredCls as observed in published tables, and only the inclusion of their hypothesis spaces as forced, with its condition. [D98] [VERIFICATION §22]
@@ -77,7 +77,7 @@ S6 is the course text: fifteen bilingual MDX modules, the build-time pipeline th
 34. A module's statements about the engine, the slices, the map and the recordings are held by tests in `registry.test.tsx` that read what they describe: M2's strict √2 boundary, M3's inclusion and verdict table, `semi` described as a cap per object pair, M4's and M5's corrections against the harvested formulas and the map, and M0's demonstration prose against the recordings. [D97] [D98] [D99] [D106] [D111] [D124]
 35. The test in `registry.test.tsx` that typesets every math step carries a 60-second budget, and its two M4 tests that ran past vitest's 5,000 ms default under contention carry 20,000 ms. [D43] [D111]
 36. The records tests of `registry.test.tsx` read each fact where the subsystem index put it: `INDEX.md`'s former §5 in `docs/HISTORY.md`, its NFR table on the map, its count of golden vectors and the facts of `CLAUDE.md`'s former traps on the subsystem pages, and `CLAUDE.md`'s counts in their present form, `N deviations, D1 to DN` and `§1 to §N`. `docs/HISTORY.md` states that its text is not edited, so its figures are held as written, and each live figure is held equal to the code on its live home. [D130] [`system/frontend/src/content/test/registry.test.tsx`]
-37. The D110 records test of `registry.test.tsx` holds `data/` to the three forms S15 states, a link or a directory, so the gate passes where `npm run data:fetch` filled `data/` from Google Drive. [D110] [D131] [`system/frontend/src/content/test/registry.test.tsx`]
+37. The D110 records test of `registry.test.tsx` holds `data_link/` to the three forms S15 states, a link or a directory, so the gate passes where `npm run data:fetch` filled `data_link/` from Google Drive. [D110] [D131] [`system/frontend/src/content/test/registry.test.tsx`]
 
 ## 5. Verification
 

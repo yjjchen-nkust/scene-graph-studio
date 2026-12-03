@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import assignment from '../../../../../data/content/assignment.json';
+import assignment from '../../../../../data_link/content/assignment.json';
 import { getMeta } from '../../content/registry';
 import { setLocale } from '../../i18n/useLocale';
 import { PLAYGROUND_IDS } from '../../playgrounds/mounts';
