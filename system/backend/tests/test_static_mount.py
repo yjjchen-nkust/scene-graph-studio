@@ -1,0 +1,18 @@
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+def test_static_dir_served_when_set(tmp_path, monkeypatch):
+    (tmp_path / "index.html").write_text("<!doctype html><title>sgs</title>")
+    monkeypatch.setenv("SGS_STATIC_DIR", str(tmp_path))
+    client = TestClient(create_app())
+    assert "sgs" in client.get("/").text
+    assert client.get("/api/health").status_code == 200
+
+
+def test_no_static_mount_by_default(monkeypatch):
+    monkeypatch.delenv("SGS_STATIC_DIR", raising=False)
+    assert TestClient(create_app()).get("/").status_code == 404

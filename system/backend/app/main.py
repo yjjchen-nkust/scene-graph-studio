@@ -4,6 +4,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app import errors
 from app.api import datasets as datasets_api
@@ -32,6 +33,11 @@ def create_app() -> FastAPI:
     app.include_router(datasets_api.router, prefix="/api")
     app.include_router(models_api.router, prefix="/api")
     app.include_router(vlm_api.router, prefix="/api")
+    # The one-container deployment serves the built frontend from the same origin. Mounted last, so
+    # every `/api` route above keeps priority; unset, `/` stays a 404 as before.
+    static_dir = os.environ.get("SGS_STATIC_DIR")
+    if static_dir:
+        app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
     return app
 
 
