@@ -48,7 +48,9 @@ NO_CHECKPOINT_EN = (
     "`torch` is present but no checkpoint is on this machine. Put the weights under "
     "`data_link/checkpoints/{model}/`."
 )
-NO_CHECKPOINT_ZH = "`torch` 已安裝，但本機未放置權重檔。請將權重置於 `data_link/checkpoints/{model}/`。"
+NO_CHECKPOINT_ZH = (
+    "`torch` 已安裝，但本機未放置權重檔。請將權重置於 `data_link/checkpoints/{model}/`。"
+)
 NO_PACKAGE_EN = (
     "{env} is not set. RelTR declares no licence -- the GitHub API reports `license: null` "
     "for yrcong/RelTR -- so its source is not vendored here. Clone it yourself and point "

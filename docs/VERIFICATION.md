@@ -2359,3 +2359,20 @@ them. The run's annotations state that GitHub forced `actions/checkout@v4`, `act
 `actions/setup-python@v5` and `actions/upload-artifact@v4`, which target Node.js 20, onto Node.js 24, and that the
 `ubuntu-latest` label migrates to Ubuntu 26 beginning October 19, 2026. `-Gate`, `-NoWatch` and the script's
 refusals were not exercised. `npm run ci` ran before the push, as §38 records.
+
+## 40. The data link renamed `data_link` and moved with its NAS folder, measured 2026-12-04
+
+D133, on the branch `data-link-rename` from `main` at `12ac722`, on the author's machine.
+
+| Check | Before | After |
+|---|---|---|
+| `devdata pull` | `dataset root 'raw' unreachable (…\WekaExt\scene-graph-studio missing)`; with the source corrected, `link-name`: a directory link's name must end in `_link` | `./data_link [dataset] linked` |
+| The link | `data/`, a junction to the folder D125 named | `data_link/`, a junction to `raw:scene-graph-studio` |
+| The NAS folder `raw:scene-graph-studio` | | 10,309 files, 25,648,383,590 bytes, of which `psg/` holds 10,008 files; §35 recorded 289 files and 5,000,284,186 bytes, and no record accounts for the difference |
+| `npm run lint:py` | 25 findings, all E501, on lines the rename lengthened | none |
+| `npm run ci` | | steps 1 to 3 pass (pytest 418 passed, 8 skipped); step 4, vitest, 1390 passed and 1 failed of 1391, the failure R7 below; steps 5 to 11, run one by one after it, all exit 0 |
+| `node tools/fixture.mjs` | | 127 files, 0 differ from `data_link/` |
+
+R7 of `system/tools/test/docs_index.test.mjs` fails on `main` at `12ac722` as it does here: `.dockerignore`,
+`Dockerfile` and `system/backend/tests/test_static_mount.py` are owned by no prefix of the ownership table. The
+three came with the container build of `b4d4a7d` and `8bb955b`, and this change does not touch the table.

@@ -4,8 +4,8 @@ No script in this repository downloads a dataset (decision D-08). This one reads
 already under SGS_CORPUS_ROOT, converts it through the dataset adapter, applies D-10 selection
 rule, samples deterministically, and writes:
 
-  data_link/slices/<ds>/annotations.json   on the NAS with the rest of data_link/; git carries none (D109)
-  data_link/slices/<ds>/MANIFEST.json      likewise
+  data_link/slices/<ds>/annotations.json   on the NAS with the rest of data_link/; git carries none
+  (D109) data_link/slices/<ds>/MANIFEST.json      likewise
   data_link/slices/<ds>/images/            likewise; handed to students via bundle_slices.py
 
 It refuses to write anything for a dataset whose annotations_commit gate is not cleared.

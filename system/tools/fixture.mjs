@@ -44,10 +44,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const drift = driftFrom(data);
   if (process.argv.includes('--refresh')) {
     for (const file of drift) copyFileSync(join(data, file), join(FIXTURE, file));
-    process.stdout.write(`fixture: ${drift.length} file(s) refreshed from data/\n`);
+    process.stdout.write(`fixture: ${drift.length} file(s) refreshed from data_link/\n`);
   } else {
     for (const file of drift) process.stdout.write(`differs from data_link/: ${file}\n`);
-    process.stdout.write(`fixture: ${fixtureFiles().length} files, ${drift.length} differ from data/\n`);
+    process.stdout.write(`fixture: ${fixtureFiles().length} files, ${drift.length} differ from data_link/\n`);
     process.exitCode = drift.length > 0 ? 1 : 0;
   }
 }

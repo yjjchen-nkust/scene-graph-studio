@@ -2,8 +2,8 @@
 
 RelTR carries **no licence** — the GitHub API reports `license: null` for `yrcong/RelTR` and the
 repository holds no LICENSE file — so none of its source may be vendored here. The operator points
-`SGS_RELTR_PATH` at their own clone and drops the checkpoint into `data_link/checkpoints/reltr/`, both
-of which stay outside version control. DEVIATIONS D41.
+`SGS_RELTR_PATH` at their own clone and drops the checkpoint into `data_link/checkpoints/reltr/`,
+both of which stay outside version control. DEVIATIONS D41.
 
 The conversion from the model's output tensors to a `SceneGraph` is the part most likely to be
 wrong and is the part that needs no weights to test, so it is a pure function and most of this

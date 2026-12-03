@@ -8,9 +8,9 @@ Three stages, each a plain function so that each can be shown and tested on its 
    vg150-sgb slice (FREQ in form), or `on` when the pair was never seen.
 
 Reads `data_link/demos/m0/MANIFEST.json` and the frames; writes one SceneGraph per frame under
-`data_link/demos/m0/traditional/` and the detection scores to `data_link/demos/m0/detections.json`. The
-scores live in their own file because the schema forbids a score on an object, and the provenance
-audit reads every `*.json` under the graphs' directory as a SceneGraph.
+`data_link/demos/m0/traditional/` and the detection scores to `data_link/demos/m0/detections.json`.
+The scores live in their own file because the schema forbids a score on an object, and the
+provenance audit reads every `*.json` under the graphs' directory as a SceneGraph.
 
 `torch` and `torchvision` are imported inside `detect` only (NFR-1).
 """

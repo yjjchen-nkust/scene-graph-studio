@@ -25,8 +25,8 @@ FACTORY_FLOOR = ("robot arm", "conveyor", "terminal", "panel", "workcell")
 def test_the_vocabulary_names_nothing_the_frames_do_not_contain():
     for term in FACTORY_FLOOR:
         assert term not in O_ISG, (
-            f"{term!r} is in the mini-ISG object set, and data_link/mini-isg/README.md states it is "
-            f"in none of the frames"
+            f"{term!r} is in the mini-ISG object set, and data_link/mini-isg/README.md states it "
+            f"is in none of the frames"
         )
 
 

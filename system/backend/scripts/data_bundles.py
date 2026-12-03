@@ -5,19 +5,19 @@
 
 The full corpus is too large for git (D109). gdown's folder download stops at 50 files, so the data
 travels as a few bundles whose Drive file ids and SHA-256 values are recorded in `data.drive.json`
-at the track root. A bundle is an `archive` (a zip extracted into data_link/) or a `file` (placed at its
-`path` under data_link/ as it is).
+at the track root. A bundle is an `archive` (a zip extracted into data_link/) or a `file` (placed at
+its `path` under data_link/ as it is).
 
-`pack` runs where data_link/ is complete. It writes the core zip, records every checksum in the manifest,
-and leaves the upload to the maintainer, who pastes each Drive file id into `file_id`.
+`pack` runs where data_link/ is complete. It writes the core zip, records every checksum in the
+manifest, and leaves the upload to the maintainer, who pastes each Drive file id into `file_id`.
 
-What may leave the machine follows data_link/LICENCES.md. A dataset whose `bundle_distribute` is not YES
-keeps its annotations in the bundle and loses its images, and the journal papers are left out
+What may leave the machine follows data_link/LICENCES.md. A dataset whose `bundle_distribute` is not
+YES keeps its annotations in the bundle and loses its images, and the journal papers are left out
 because their publisher holds the rights.
 
 `fetch` needs `pip install -r backend/requirements-data.txt`. It checks each download against the
-manifest before anything is placed in data_link/, and refuses to write through a link, because on the
-author's machines data_link/ is a link to a NAS.
+manifest before anything is placed in data_link/, and refuses to write through a link, because on
+the author's machines data_link/ is a link to a NAS.
 """
 
 from __future__ import annotations

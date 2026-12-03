@@ -1,9 +1,9 @@
 """Rule 10.4 of the devdata spec (D125): a generator writes through data_link/ and never creates it.
 
-data_link/ is the link to the NAS that `devdata pull` makes. A writer that ran without it would create a
-real directory in its place, which devdata then reports as `occupied`, and whatever the writer put
-there would be on no NAS and in no checkout but this one. So every script that writes under
-`DATA_DIR` stops first, names the remedy, and creates nothing.
+data_link/ is the link to the NAS that `devdata pull` makes. A writer that ran without it would
+create a real directory in its place, which devdata then reports as `occupied`, and whatever the
+writer put there would be on no NAS and in no checkout but this one. So every script that writes
+under `DATA_DIR` stops first, names the remedy, and creates nothing.
 """
 
 from __future__ import annotations
@@ -30,7 +30,8 @@ WRITERS = (
 )
 
 #: Scripts that name DATA_DIR on purpose without the guard. `data_bundles.py fetch` is how a fresh
-#: checkout gets data_link/ at all, so it creates the directory, and it refuses to write through a link.
+#: checkout gets data_link/ at all, so it creates the directory, and it refuses to write through a
+#: link.
 EXEMPT = ("data_bundles.py",)
 
 

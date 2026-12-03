@@ -1,7 +1,7 @@
 """The model registry, and the provenance audit trail of D-07.
 
-Two of these tests would be vacuous today if they only walked `data_link/predictions/`, which plan 03
-Task 4 has not yet filled. The audit rule is therefore written as a function, exercised against
+Two of these tests would be vacuous today if they only walked `data_link/predictions/`, which plan
+03 Task 4 has not yet filled. The audit rule is therefore written as a function, exercised against
 fixtures that violate it, and then run over the real tree -- so the rule is known to work before
 there is anything for it to work on. D19, D22 and D24 are all this same trap.
 """

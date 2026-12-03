@@ -47,8 +47,8 @@ class TranscriptPlayer:
             raise TranscriptMiss(
                 f"no recorded exchange for key {key}. To record it, run this call against a live "
                 f"provider and append the prompt, image_ref, context, key and completion to a "
-                f"file under data_link/vlm/transcripts/, with a provenance block naming the model and "
-                f"the date. image_ref={image_ref!r}, prompt starts {prompt[:60]!r}"
+                f"file under data_link/vlm/transcripts/, with a provenance block naming the model "
+                f"and the date. image_ref={image_ref!r}, prompt starts {prompt[:60]!r}"
             )
         return hit["completion"]
 
