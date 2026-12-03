@@ -2376,3 +2376,6 @@ D133, on the branch `data-link-rename` from `main` at `12ac722`, on the author's
 R7 of `system/tools/test/docs_index.test.mjs` fails on `main` at `12ac722` as it does here: `.dockerignore`,
 `Dockerfile` and `system/backend/tests/test_static_mount.py` are owned by no prefix of the ownership table. The
 three came with the container build of `b4d4a7d` and `8bb955b`, and this change does not touch the table.
+
+Once the ownership table gave `Dockerfile` and `.dockerignore` to S16 and `test_static_mount.py` to S2, `npm run ci` passed all eleven steps:
+pytest 418 passed and 8 skipped, vitest 1391 of 1391 in 96 files, parity 21 cases, and the frontend build.
