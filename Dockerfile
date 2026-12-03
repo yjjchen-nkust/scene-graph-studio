@@ -12,7 +12,7 @@ COPY system ./system
 # The frontend imports from `../data`, the track's data directory; the CI fixture stands in for it.
 COPY fixtures/data ./data
 ENV SGS_BASE=/sgs-training/ \
-    VITE_API_BASE=/sgs-training/api
+    VITE_API_BASE=/sgs-training
 RUN cd system && npm run build:metrics && npm run build:frontend
 
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016

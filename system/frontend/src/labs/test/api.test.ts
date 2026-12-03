@@ -88,3 +88,34 @@ describe('messageOf', () => {
     expect(messageOf(null, 'zh-TW')).not.toBe('');
   });
 });
+
+describe('API_BASE composition', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('requests /sgs-training/api/health when the container build sets the base /sgs-training', async () => {
+    vi.stubEnv('VITE_API_BASE', '/sgs-training');
+    vi.resetModules();
+    const fetchMock = vi.fn(async (_url: string) => ({ ok: true, status: 200, json: async () => ({ ok: true }) }));
+    vi.stubGlobal('fetch', fetchMock);
+    const api = await import('../api');
+
+    await api.getJson('/api/health');
+
+    expect(fetchMock.mock.calls[0]![0]).toBe('/sgs-training/api/health');
+  });
+
+  it('keeps the request at /api/health when the base is unset, as in local development', async () => {
+    vi.stubEnv('VITE_API_BASE', '');
+    vi.resetModules();
+    const fetchMock = vi.fn(async (_url: string) => ({ ok: true, status: 200, json: async () => ({ ok: true }) }));
+    vi.stubGlobal('fetch', fetchMock);
+    const api = await import('../api');
+
+    await api.getJson('/api/health');
+
+    expect(fetchMock.mock.calls[0]![0]).toBe('/api/health');
+  });
+});
